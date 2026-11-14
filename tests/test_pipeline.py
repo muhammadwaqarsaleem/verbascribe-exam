@@ -8,7 +8,7 @@ import unittest
 from src.schemas import IntentSlotResult, ActionType
 from src.mock_asr import MockASR
 from src.intent_parser import IntentParser
-from src.state_machine import StateMachine
+from src.state_machine import StateMachine, AnswerStateMachine
 
 
 class TestVerbaScribePipeline(unittest.TestCase):
@@ -90,6 +90,20 @@ class TestVerbaScribePipeline(unittest.TestCase):
 
         response = self.state_machine.apply(intent_res, raw_transcript=command)
         self.assertIn("linear force in this system", response.buffer_state)
+
+    def test_06_mock_asr_tau_confidence_flagging(self):
+        """Verifies end-to-end MockASR -> IntentParser -> AnswerStateMachine with tau=0.93 calibration."""
+        asr_res = self.mock_asr.transcribe()
+        intent_res = self.parser.parse(asr_res.raw_transcript)
+
+        self.assertEqual(intent_res.intent, "DICTATION")
+        self.assertEqual(self.state_machine.tau, 0.93)
+
+        response = self.state_machine.process(asr_res, intent_res)
+        self.assertIn("kinetic energy equals half", response.buffer_state)
+        # With tau=0.93, 'equals' (conf=0.62) must be flagged and TTS slowed to 140 WPM
+        self.assertIn("equals", response.flagged_low_confidence_tokens)
+        self.assertEqual(response.tts_rate, 140)
 
 
 if __name__ == "__main__":

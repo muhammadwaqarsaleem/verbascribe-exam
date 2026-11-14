@@ -48,20 +48,47 @@ class TTSBackend(Protocol):
 
 class Pyttsx3Backend:
     """Offline TTS via pyttsx3 (Windows/macOS, or Linux if its audio path works).
-    Imported lazily so the rest of the project works without it."""
+    Imported lazily and guarded with COM initialization so it never hangs or crashes."""
 
     def __init__(self):
-        import pyttsx3
+        self._engine = None
+        self._init_error = None
+        self._init_engine()
 
-        self._engine = pyttsx3.init()
+    def _init_engine(self):
+        if sys.platform.startswith("win"):
+            try:
+                import comtypes
+                comtypes.CoInitialize()
+            except Exception:
+                pass
+        try:
+            import pyttsx3
+            self._engine = pyttsx3.init()
+        except Exception as exc:
+            self._init_error = exc
+            self._engine = None
 
     def speak(self, segments: Sequence[Segment]) -> None:
-        # pyttsx3 queues setProperty and say in order, so the rate changes
-        # between segments take effect at the right place.
-        for seg in segments:
-            self._engine.setProperty("rate", seg.rate)
-            self._engine.say(seg.text)
-        self._engine.runAndWait()
+        if self._engine is None:
+            self._init_engine()
+        if self._engine is None:
+            print(f"[auditory_loop] Note: TTS audio skipped ({self._init_error or 'engine not ready'})")
+            return
+
+        try:
+            if sys.platform.startswith("win"):
+                try:
+                    import comtypes
+                    comtypes.CoInitialize()
+                except Exception:
+                    pass
+            for seg in segments:
+                self._engine.setProperty("rate", seg.rate)
+                self._engine.say(seg.text)
+            self._engine.runAndWait()
+        except Exception as exc:
+            print(f"[auditory_loop] Warning: playback encountered an issue: {exc}")
 
 
 class EspeakNgBackend:

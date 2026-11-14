@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import string
 import sys
@@ -168,21 +169,84 @@ def simulated_asr(text: str, uncertain: set, high: float = 0.97, low: float = 0.
     )
 
 
-def prepare_audio(audio: Tuple[int, np.ndarray]) -> Tuple[np.ndarray, int]:
-    """Gradio mic output (sr, int16 array) -> mono float32 at 16 kHz for Whisper."""
-    sr, data = audio
+def prepare_audio(audio: Any) -> Tuple[np.ndarray, int]:
+    """Robust audio preprocessor for Gradio mic input.
+    Accepts (sr, ndarray), filepath string, dict, or numpy array,
+    converting to 16 kHz mono float32 for Whisper without failing if ffmpeg is missing."""
+    if audio is None:
+        raise ValueError("Record something with the microphone first.")
+
+    sr = 16000
+    data = None
+
+    if isinstance(audio, tuple) and len(audio) == 2:
+        sr, data = audio
+    elif isinstance(audio, str):  # file path passed by Gradio
+        if not os.path.exists(audio):
+            raise ValueError(f"Audio file not found: {audio}")
+        try:
+            import soundfile as sf
+            data, sr = sf.read(audio)
+        except Exception:
+            try:
+                from scipy.io import wavfile
+                sr, data = wavfile.read(audio)
+            except Exception:
+                import torchaudio
+                waveform, sr = torchaudio.load(audio)
+                data = waveform.numpy().T
+    elif isinstance(audio, dict):
+        if "array" in audio and "sample_rate" in audio:
+            data = audio["array"]
+            sr = audio["sample_rate"]
+        elif "path" in audio:
+            return prepare_audio(audio["path"])
+        else:
+            raise ValueError("Unsupported audio dictionary format from Gradio.")
+    elif isinstance(audio, np.ndarray):
+        data = audio
+        sr = 16000
+    else:
+        raise ValueError(f"Unrecognized audio input type: {type(audio)}")
+
     data = np.asarray(data)
-    if np.issubdtype(data.dtype, np.integer):  # scale first: mean() would turn ints into floats
-        data = data.astype(np.float32) / float(np.iinfo(data.dtype).max)
+    if data.size == 0:
+        raise ValueError("Recorded audio was empty. Please speak and record again.")
+
+    # Convert integer samples to float32 in [-1.0, 1.0]
+    if np.issubdtype(data.dtype, np.integer):
+        max_val = float(np.iinfo(data.dtype).max)
+        data = data.astype(np.float32) / max_val
     else:
         data = data.astype(np.float32)
-    if data.ndim > 1:
-        data = data.mean(axis=1)
-    if sr != 16000:
-        import librosa
 
-        data = librosa.resample(data, orig_sr=sr, target_sr=16000)
-    return data, 16000
+    # Convert multi-channel / stereo to mono
+    if data.ndim > 1:
+        data = data.mean(axis=-1)
+
+    data = data.flatten()
+
+    # Resample to 16,000 Hz if necessary
+    if sr != 16000:
+        try:
+            import librosa
+            data = librosa.resample(data, orig_sr=sr, target_sr=16000)
+        except Exception:
+            try:
+                import scipy.signal
+                gcd = np.gcd(sr, 16000)
+                data = scipy.signal.resample_poly(data, 16000 // gcd, sr // gcd).astype(np.float32)
+            except Exception:
+                duration = len(data) / sr
+                target_samples = int(round(duration * 16000))
+                orig_t = np.linspace(0, duration, len(data), endpoint=False)
+                target_t = np.linspace(0, duration, target_samples, endpoint=False)
+                data = np.interp(target_t, orig_t, data).astype(np.float32)
+
+    if len(data) == 0:
+        raise ValueError("Audio buffer was empty after preprocessing.")
+
+    return data.astype(np.float32), 16000
 
 
 # --------------------------------------------------------------------------- #
@@ -207,6 +271,7 @@ class Session:
     sm: AnswerStateMachine = field(default_factory=lambda: AnswerStateMachine(
         tau=TAU_DEFAULT, normal_wpm=NORMAL_WPM, slow_wpm=SLOW_WPM))
     log: List[List[Any]] = field(default_factory=list)
+    pending_reset: bool = False
 
 
 class Pipeline:
@@ -228,7 +293,11 @@ class Pipeline:
                 try:
                     from src.asr_engine import ASREngine
 
+                    adapter_desc = f" with LoRA adapter from '{self.adapter_path}'" if self.adapter_path else " (base model)"
+                    print(f"[app] Initializing Distil-Whisper ASR engine{adapter_desc}...")
+                    t0 = time.perf_counter()
                     self._engine = ASREngine(adapter_path=self.adapter_path)
+                    print(f"[app] ASREngine ready in {time.perf_counter() - t0:.2f}s.")
                 except Exception as exc:
                     raise RuntimeError(
                         f"Could not load the ASR model ({type(exc).__name__}: {exc}). "
@@ -254,17 +323,68 @@ class Pipeline:
     def run_turn(self, sm: AnswerStateMachine, asr: ASRTranscriptionResult, source: str) -> TurnResult:
         text = asr.raw_transcript.strip()
         t0 = time.perf_counter()
-        if text:
-            intent = self.parser.parse(text)
-        else:  # silence: skip the model, the state machine answers "I didn't catch that."
+        if not text:  # silence: skip the model, the state machine answers "I didn't catch that."
             intent = IntentSlotResult(intent="DICTATION", confidence=0.0)
-        t1 = time.perf_counter()
-        response = sm.process(asr, intent)
-        t2 = time.perf_counter()
+            t1 = time.perf_counter()
+            response = sm.process(asr, intent)
+            t2 = time.perf_counter()
+            return TurnResult(
+                source=source, transcript="", response=response, plan=self.loop.plan(response),
+                asr=asr, intent=intent, asr_ms=asr.latency_ms,
+                slu_ms=(t1 - t0) * 1000, state_ms=(t2 - t1) * 1000,
+            )
+
+        # Check if text contains multiple punctuated sentences (e.g. 30s continuous speech)
+        sents = [s.strip() for s in re.split(r'(?<=[.?!])\s+', text) if s.strip()]
+        if len(sents) <= 1:
+            intent = self.parser.parse(text)
+            t1 = time.perf_counter()
+            response = sm.process(asr, intent)
+            t2 = time.perf_counter()
+            return TurnResult(
+                source=source, transcript=text, response=response, plan=self.loop.plan(response),
+                asr=asr, intent=intent, asr_ms=asr.latency_ms,
+                slu_ms=(t1 - t0) * 1000, state_ms=(t2 - t1) * 1000,
+            )
+
+        # Multi-sentence continuous speech: process each sentence sequentially
+        last_intent = None
+        last_response = None
+        all_plans = []
+        w_offset = 0
+        total_slu_ms = 0.0
+        total_state_ms = 0.0
+
+        for s in sents:
+            ts0 = time.perf_counter()
+            s_intent = self.parser.parse(s)
+            ts1 = time.perf_counter()
+            total_slu_ms += (ts1 - ts0) * 1000
+
+            s_words = s.split()
+            s_confs = asr.word_confidences[w_offset : w_offset + len(s_words)]
+            w_offset += len(s_words)
+            u_conf = min((c.confidence for c in s_confs), default=asr.utterance_confidence)
+            s_asr = ASRTranscriptionResult(
+                raw_transcript=s,
+                word_confidences=s_confs if s_confs else [WordConfidence(word=w, confidence=u_conf) for w in s_words],
+                utterance_confidence=u_conf,
+                latency_ms=0.0,
+            )
+
+            ts2 = time.perf_counter()
+            s_resp = sm.process(s_asr, s_intent)
+            ts3 = time.perf_counter()
+            total_state_ms += (ts3 - ts2) * 1000
+
+            last_intent = s_intent
+            last_response = s_resp
+            all_plans.extend(self.loop.plan(s_resp))
+
         return TurnResult(
-            source=source, transcript=text, response=response, plan=self.loop.plan(response),
-            asr=asr, intent=intent, asr_ms=asr.latency_ms,
-            slu_ms=(t1 - t0) * 1000, state_ms=(t2 - t1) * 1000,
+            source=source, transcript=text, response=last_response, plan=all_plans,
+            asr=asr, intent=last_intent, asr_ms=asr.latency_ms,
+            slu_ms=total_slu_ms, state_ms=total_state_ms,
         )
 
     def run_undo(self, sm: AnswerStateMachine) -> TurnResult:
@@ -272,7 +392,41 @@ class Pipeline:
         return TurnResult(source="Undo button", transcript="(undo)", response=response,
                           plan=self.loop.plan(response))
 
+    def run_redo(self, sm: AnswerStateMachine) -> TurnResult:
+        response = sm.redo()
+        return TurnResult(source="Redo button", transcript="(redo)", response=response,
+                          plan=self.loop.plan(response))
+
     # ---- TTS ----------------------------------------------------------------- #
+    def speak_async(self, response: SystemResponse) -> None:
+        """Dispatches TTS playback to a non-blocking daemon thread.
+        Windows COM is properly initialized/uninitialized per thread.
+        Never blocks or deadlocks the caller or Gradio request worker thread."""
+        if not response.spoken_feedback.strip():
+            return
+
+        def _worker():
+            with self._tts_lock:
+                if sys.platform.startswith("win"):
+                    try:
+                        import comtypes
+                        comtypes.CoInitialize()
+                    except Exception:
+                        pass
+                try:
+                    self.loop.speak(response)
+                except Exception as exc:
+                    print(f"[app][TTS] Background playback note: {type(exc).__name__}: {exc}")
+                finally:
+                    if sys.platform.startswith("win"):
+                        try:
+                            import comtypes
+                            comtypes.CoUninitialize()
+                        except Exception:
+                            pass
+
+        threading.Thread(target=_worker, daemon=True).start()
+
     def speak(self, response: SystemResponse) -> Optional[str]:
         """Speak on the machine running the app. Returns an error message, or None on success."""
         with self._tts_lock:
@@ -324,8 +478,8 @@ def metrics_md(pipe: Pipeline, tr: TurnResult) -> str:
 
 def status_md(sm: AnswerStateMachine, note: str = "") -> str:
     parts = []
-    if getattr(sm, "_pending", None) is not None:
-        parts.append("⚠️ **Waiting for confirmation.** Say or type *yes* to run it, *no* to cancel.")
+    if getattr(sm, "is_pending", False) or getattr(sm, "_pending", None) is not None:
+        parts.append("⚠️ **Waiting for confirmation.** Say or click **Yes** to confirm, **No** to cancel.")
     if note:
         parts.append(note)
     return "  \n".join(parts)
@@ -357,10 +511,28 @@ LOG_HEADERS = ["#", "Source", "Transcript", "Intent", "Action", "Intent conf.", 
 # --------------------------------------------------------------------------- #
 # Gradio UI
 # --------------------------------------------------------------------------- #
+MODE_GUIDES = {
+    SRC_TYPED: (
+        "💡 **Typed Text Mode**: Type what the student dictates or commands. "
+        "Optionally type comma-separated words in *uncertain words* to simulate ASR confidences < τ=0.93."
+    ),
+    SRC_MOCK: (
+        "💡 **Mock ASR Mode**: Fixed scientific sample from `MockASR` "
+        "(`'kinetic energy equals half mass'`) with `'equals'` below τ=0.93. "
+        "Click **Process utterance** to run the complete pipeline and verify the 140 WPM auditory slowdown."
+    ),
+    SRC_MIC: (
+        "💡 **Microphone Mode**: Live acoustic pipeline. Click the microphone icon below to record your voice, "
+        "then click **Process utterance**. Distil-Whisper + Ali's LoRA adapter transcribe speech and extract posteriors."
+    ),
+}
+
+
 def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], tts_default: bool):
     import gradio as gr
 
     def pack(sess: Session, tr: TurnResult, note: str = "", clear_inputs: bool = True):
+        is_pending = getattr(sess.sm, "is_pending", False)
         return (
             sess,
             highlight(sess.sm),
@@ -372,10 +544,30 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
             sess.log,
             "" if clear_inputs else gr.update(),
             None if clear_inputs else gr.update(),
+            gr.update(interactive=is_pending),
+            gr.update(interactive=is_pending),
+            gr.update(interactive=sess.sm.can_undo),
+            gr.update(interactive=sess.sm.can_redo),
         )
 
     def empty_pack(sess: Session, note: str = ""):
-        return (sess, highlight(sess.sm), "", [], "", status_md(sess.sm, note), {}, sess.log, "", None)
+        is_pending = getattr(sess.sm, "is_pending", False)
+        return (
+            sess,
+            highlight(sess.sm),
+            "",
+            [],
+            "",
+            status_md(sess.sm, note),
+            {},
+            sess.log,
+            "",
+            None,
+            gr.update(interactive=is_pending),
+            gr.update(interactive=is_pending),
+            gr.update(interactive=sess.sm.can_undo),
+            gr.update(interactive=sess.sm.can_redo),
+        )
 
     def turn(sess, source, typed, uncertain, audio, tau, speak):
         sess = sess or Session()
@@ -384,26 +576,26 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
             asr = pipe.transcribe(source, typed, uncertain, audio)
         except ValueError as exc:  # user mistake: keep what they typed, just tell them
             gr.Warning(str(exc))
-            yield pack(sess, TurnResult("-", "", SystemResponse(
+            return pack(sess, TurnResult("-", "", SystemResponse(
                 buffer_state=sess.sm.render(), spoken_feedback="", tts_rate=NORMAL_WPM), []),
                 note=f"ℹ️ {exc}", clear_inputs=False)
-            return
         except RuntimeError as exc:
             raise gr.Error(str(exc))
 
         tr = pipe.run_turn(sess.sm, asr, source)
         sess.log.append(log_row(len(sess.log) + 1, tr))
-        will_speak = bool(speak and tr.plan)
-        yield pack(sess, tr, note="🔊 Speaking…" if will_speak else "")
-        if will_speak:
-            err = pipe.speak(tr.response)
-            yield (sess, *[gr.update()] * 4,
-                   status_md(sess.sm, f"❌ TTS failed: {err}" if err else "✅ Spoken."),
-                   *[gr.update()] * 4)
+
+        if speak and tr.plan:
+            pipe.speak_async(tr.response)
+            note = "🔊 Speaking in background (200/140 WPM)..."
+        else:
+            note = "✅ Utterance processed."
+
+        return pack(sess, tr, note=note)
 
     def quick(word):
         def handler(sess, tau, speak):
-            yield from turn(sess, SRC_TYPED, word, "", None, tau, speak)
+            return turn(sess, SRC_TYPED, word, "", None, tau, speak)
         return handler
 
     def undo(sess, tau, speak):
@@ -411,21 +603,68 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         sess.sm.tau = float(tau)
         tr = pipe.run_undo(sess.sm)
         sess.log.append(log_row(len(sess.log) + 1, tr))
-        will_speak = bool(speak and tr.plan)
-        yield pack(sess, tr, note="🔊 Speaking…" if will_speak else "")
-        if will_speak:
-            err = pipe.speak(tr.response)
-            yield (sess, *[gr.update()] * 4,
-                   status_md(sess.sm, f"❌ TTS failed: {err}" if err else "✅ Spoken."),
-                   *[gr.update()] * 4)
+        if speak and tr.plan:
+            pipe.speak_async(tr.response)
+            note = "🔊 Speaking in background (200/140 WPM)..."
+        else:
+            note = "↩ Action undone."
+        return pack(sess, tr, note=note)
 
-    def reset(_sess):
-        return empty_pack(Session(), "Started a new answer.")
+    def redo(sess, tau, speak):
+        sess = sess or Session()
+        sess.sm.tau = float(tau)
+        tr = pipe.run_redo(sess.sm)
+        sess.log.append(log_row(len(sess.log) + 1, tr))
+        if speak and tr.plan:
+            pipe.speak_async(tr.response)
+            note = "🔊 Speaking in background (200/140 WPM)..."
+        else:
+            note = "↪ Action redone."
+        return pack(sess, tr, note=note)
+
+    def reset(sess, tau, speak):
+        sess = sess or Session()
+        sess.sm.tau = float(tau)
+        if sess.sm.is_empty:
+            return empty_pack(sess, "Answer buffer is already empty.")
+        asr = ASRTranscriptionResult(
+            raw_transcript="clear the buffer",
+            word_confidences=[],
+            utterance_confidence=1.0,
+            latency_ms=0.0,
+        )
+        intent = IntentSlotResult(
+            intent="EDIT_ACTION",
+            action_type="CLEAR_BUFFER",
+            confidence=1.0,
+        )
+        response = sess.sm.process(asr, intent)
+        plan = pipe.loop.plan(response)
+        tr = TurnResult(
+            source="New answer button",
+            transcript="clear the buffer",
+            response=response,
+            plan=plan,
+            asr=asr,
+            intent=intent,
+        )
+        sess.log.append(log_row(len(sess.log) + 1, tr))
+        if speak and plan:
+            pipe.speak_async(response)
+            note = "🔊 Confirm starting new answer: Click Yes or No."
+        else:
+            note = "⚠️ Confirm starting new answer: Click Yes or No."
+        return pack(sess, tr, note=note, clear_inputs=False)
 
     def toggle_source(source):
         typed = source == SRC_TYPED
-        return (gr.update(visible=typed), gr.update(visible=typed),
-                gr.update(visible=source == SRC_MIC))
+        guide = MODE_GUIDES.get(source, "")
+        return (
+            gr.update(visible=typed),
+            gr.update(visible=typed),
+            gr.update(visible=source == SRC_MIC),
+            gr.update(value=guide),
+        )
 
     with gr.Blocks(title="VerbaScribe-Exam") as demo:
         gr.Markdown(
@@ -445,6 +684,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         with gr.Row():
             with gr.Column(scale=5):
                 source = gr.Radio([SRC_TYPED, SRC_MOCK, SRC_MIC], value=SRC_TYPED, label="Speech source")
+                mode_guide = gr.Markdown(value=MODE_GUIDES[SRC_TYPED])
                 typed = gr.Textbox(
                     label="What the student says", lines=2,
                     placeholder="e.g. Kinetic energy equals half mass times velocity squared.",
@@ -454,19 +694,26 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
                     placeholder="e.g. equals, velocity",
                     info="These get confidence 0.62 instead of 0.97, so they fall below τ.",
                 )
-                mic = gr.Audio(sources=["microphone"], type="numpy", label="Microphone", visible=False)
+                mic = gr.Audio(sources=["microphone"], type="numpy", label="Microphone (Distil-Whisper)", visible=False)
+                
+                speak = gr.Checkbox(
+                    value=tts_default,
+                    label="🔊 Enable spoken TTS audio (200/140 WPM)",
+                    info="Speaks in non-blocking background thread. When unchecked, speech plans are displayed visually."
+                )
+
                 with gr.Row():
                     send = gr.Button("▶ Process utterance", variant="primary")
-                    yes = gr.Button("Yes")
-                    no = gr.Button("No")
+                    yes = gr.Button("Yes", interactive=False)
+                    no = gr.Button("No", interactive=False)
                 with gr.Row():
-                    undo_btn = gr.Button("↩ Undo")
+                    undo_btn = gr.Button("↩ Undo", interactive=False)
+                    redo_btn = gr.Button("↪ Redo", interactive=False)
                     reset_btn = gr.Button("🗑 New answer")
                 with gr.Accordion("Settings", open=False):
                     tau = gr.Slider(0.50, 1.00, value=TAU_DEFAULT, step=0.01,
                                     label="Confidence threshold τ",
                                     info="Words below τ are flagged and read slowly.")
-                    speak = gr.Checkbox(value=tts_default, label="Speak feedback aloud (on this computer)")
                 gr.Examples(
                     examples=[
                         ["Kinetic energy equals half mass times velocity squared.", "equals"],
@@ -495,16 +742,17 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         with gr.Accordion("Turn history", open=False):
             log = gr.Dataframe(headers=LOG_HEADERS, value=[], interactive=False, wrap=True)
 
-        outs = [session, buffer, feedback, plan, metrics, status, trace, log, typed, mic]
+        outs = [session, buffer, feedback, plan, metrics, status, trace, log, typed, mic, yes, no, undo_btn, redo_btn]
         turn_in = [session, source, typed, uncertain, mic, tau, speak]
 
-        source.change(toggle_source, source, [typed, uncertain, mic])
+        source.change(toggle_source, source, [typed, uncertain, mic, mode_guide])
         send.click(turn, turn_in, outs)
         typed.submit(turn, turn_in, outs)
         yes.click(quick("yes"), [session, tau, speak], outs)
         no.click(quick("no"), [session, tau, speak], outs)
         undo_btn.click(undo, [session, tau, speak], outs)
-        reset_btn.click(reset, [session], outs)
+        redo_btn.click(redo, [session, tau, speak], outs)
+        reset_btn.click(reset, [session, tau, speak], outs)
 
     return demo
 
@@ -518,10 +766,14 @@ def main(argv: Optional[List[str]] = None) -> None:
                     help="auto: real IntentParser if the weights load, else rule-based stand-in")
     ap.add_argument("--model-dir", default=str(DEFAULT_MODEL_DIR), help="IntentParser weights folder")
     ap.add_argument("--adapter", default=None, help="Ali's LoRA adapter folder (microphone mode)")
+    ap.add_argument("--tts", action="store_true", default=False, help="start with spoken TTS feedback enabled")
     ap.add_argument("--no-tts", action="store_true", help="start with spoken feedback switched off")
+    ap.add_argument("--preload-asr", action="store_true", help="preload ASR model on startup so first mic click is fast")
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--share", action="store_true", help="create a temporary public Gradio link")
     args = ap.parse_args(argv)
+
+    tts_default = args.tts and not args.no_tts
 
     parser, label, warning = load_parser(args.parser, Path(args.model_dir))
     print(f"[app] intent parser: {label}")
@@ -529,7 +781,11 @@ def main(argv: Optional[List[str]] = None) -> None:
         print(f"[app] WARNING: real IntentParser unavailable -> {warning}")
 
     pipe = Pipeline(parser, adapter_path=args.adapter)
-    demo = build_ui(pipe, label, warning, tts_default=not args.no_tts)
+    if args.preload_asr:
+        print("[app] Preloading ASR engine...")
+        _ = pipe._asr_engine()
+
+    demo = build_ui(pipe, label, warning, tts_default=tts_default)
     demo.queue().launch(server_port=args.port, share=args.share)
 
 

@@ -22,7 +22,7 @@ import string
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
-from src.schemas import ASRTranscriptionResult, IntentSlotResult, SystemResponse
+from src.schemas import ASRTranscriptionResult, IntentSlotResult, SystemResponse, WordConfidence
 
 SENTENCE_END = (".", "?", "!")
 _PUNCT = string.punctuation + " "
@@ -134,14 +134,61 @@ class AnswerStateMachine:
 
         self.sentences: List[List[Word]] = []
         self._history: List[List[List[Word]]] = []
+        self._redo_history: List[List[List[Word]]] = []
         self._pending: Optional[Tuple[ASRTranscriptionResult, IntentSlotResult]] = None
 
     # ---- public API ------------------------------------------------------- #
     def render(self) -> str:
         return " ".join(w.text for s in self.sentences for w in s)
 
+    @property
+    def buffer(self) -> str:
+        return self.render()
+
+    @buffer.setter
+    def buffer(self, text: str) -> None:
+        tokens = text.split()
+        words = [Word(w, 1.0) for w in tokens]
+        self.sentences = _to_sentences(words)
+
+    @property
+    def can_undo(self) -> bool:
+        return len(self._history) > 0
+
+    @property
+    def can_redo(self) -> bool:
+        return len(self._redo_history) > 0
+
+    @property
+    def is_pending(self) -> bool:
+        return self._pending is not None
+
+    @property
+    def is_empty(self) -> bool:
+        return not any(self.sentences)
+
     def low_confidence_words(self) -> List[str]:
         return [w.bare for s in self.sentences for w in s if w.conf < self.tau]
+
+    def apply(
+        self, intent: IntentSlotResult, raw_transcript: str = "", confidences: Optional[List[WordConfidence]] = None
+    ) -> SystemResponse:
+        """Integration helper for pipeline testing and headless execution."""
+        tokens = raw_transcript.split()
+        if confidences is None:
+            word_confs = [WordConfidence(word=t, confidence=1.0) for t in tokens]
+            u_conf = 1.0
+        else:
+            word_confs = confidences
+            u_conf = min((c.confidence for c in word_confs), default=1.0)
+
+        asr = ASRTranscriptionResult(
+            raw_transcript=raw_transcript,
+            word_confidences=word_confs,
+            utterance_confidence=u_conf,
+            latency_ms=0.0,
+        )
+        return self.process(asr, intent)
 
     def process(
         self, asr: ASRTranscriptionResult, intent: IntentSlotResult
@@ -152,7 +199,7 @@ class AnswerStateMachine:
                 return reply
 
         if self._is_clear(intent):
-            if not self.sentences:
+            if self.is_empty:
                 return self._respond("Your answer is already empty.")
             self._pending = (asr, intent)
             return self._respond(
@@ -169,8 +216,16 @@ class AnswerStateMachine:
     def undo(self) -> SystemResponse:
         if not self._history:
             return self._respond("Nothing to undo.")
+        self._redo_history.append(copy.deepcopy(self.sentences))
         self.sentences = self._history.pop()
         return self._respond(f"Undone. {self._active_phrase(len(self.sentences) - 1)}")
+
+    def redo(self) -> SystemResponse:
+        if not self._redo_history:
+            return self._respond("Nothing to redo.")
+        self._history.append(copy.deepcopy(self.sentences))
+        self.sentences = self._redo_history.pop()
+        return self._respond(f"Redone. {self._active_phrase(len(self.sentences) - 1)}")
 
     # ---- routing ---------------------------------------------------------- #
     @staticmethod
@@ -231,7 +286,7 @@ class AnswerStateMachine:
     def _delete(
         self, asr: ASRTranscriptionResult, intent: IntentSlotResult
     ) -> SystemResponse:
-        if not self.sentences:
+        if self.is_empty:
             return self._respond("Your answer is empty. Nothing to delete.")
 
         action = (intent.action_type or "").upper()
@@ -309,7 +364,7 @@ class AnswerStateMachine:
         heard = _normalize(asr.raw_transcript)
         if "question" in heard:
             return self._respond("Moving between questions is not supported yet.")
-        if not self.sentences:
+        if self.is_empty:
             return self._respond("Your answer is empty.")
 
         action = intent.action_type
@@ -338,6 +393,7 @@ class AnswerStateMachine:
         self._history.append(copy.deepcopy(self.sentences))
         if len(self._history) > self.max_history:
             self._history.pop(0)
+        self._redo_history.clear()
 
     def _active_phrase(self, si: Optional[int]) -> str:
         if si is None or not self.sentences:
@@ -388,3 +444,7 @@ class AnswerStateMachine:
         if was_capitalised:
             sent[0].text = _cap(sent[0].text)
         return removed, si
+
+
+# Backwards-compatibility alias for test harness and pipeline integration
+StateMachine = AnswerStateMachine

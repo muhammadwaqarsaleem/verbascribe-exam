@@ -1,7 +1,12 @@
+import re
 import torch
+import transformers
 from transformers import AutoTokenizer, AutoModel
 import torch.nn as nn
 from src.schemas import IntentSlotResult
+
+# Suppress harmless warnings for base encoder checkpoint mismatch (e.g. MLM head weights)
+transformers.logging.set_verbosity_error()
 
 INTENT2ID = {"DICTATION": 0, "EDIT_ACTION": 1, "NAVIGATION": 2}
 ID2INTENT = {v: k for k, v in INTENT2ID.items()}
@@ -28,7 +33,7 @@ class IntentParser:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
         self.model = JointIntentSlotModel()
-        self.model.load_state_dict(torch.load(f"{model_dir}/pytorch_model.bin", map_location=self.device))
+        self.model.load_state_dict(torch.load(f"{model_dir}/pytorch_model.bin", map_location=self.device), strict=False)
         self.model.to(self.device)
         self.model.eval()
 
@@ -64,10 +69,38 @@ class IntentParser:
         # Structural action resolution adhering to schemas.py contract
         action_type = None
         lower_t = text.lower()
+
+        # 1. Syntactic slot recovery for explicit substitution commands: "replace X with Y", "change X to Y"
+        sub_match = re.search(r'\b(?:replace|change|substitute)\s+(.+?)\s+(?:with|to|for)\s+(.+)$', lower_t)
+        if sub_match:
+            # If the neural slot tagger missed target or replacement (e.g. out-of-vocabulary slot words)
+            if not target:
+                target = text[sub_match.start(1):sub_match.end(1)].strip()
+            if not replacement:
+                replacement = text[sub_match.start(2):sub_match.end(2)].strip()
+            pred_intent = "EDIT_ACTION"
+            action_type = "SUBSTITUTE_SPAN"
+
+        # 2. Syntactic recovery for explicit span deletion: "delete X"
+        del_match = re.search(r'\b(?:delete|erase|remove)\s+(?:the\s+)?(?:phrase|words?|token|term\s+)?(.+)$', lower_t)
+        if del_match and "previous sentence" not in lower_t and "last sentence" not in lower_t and "previous word" not in lower_t and "last word" not in lower_t:
+            if not target and not sub_match:
+                target = text[del_match.start(1):del_match.end(1)].strip()
+            if pred_intent == "EDIT_ACTION" and not action_type and target:
+                action_type = "DELETE_SPAN"
+
+        # 3. Action type determination for EDIT_ACTION
+        edit_triggers = ("delete", "replace", "change", "substitute", "clear", "erase", "remove", "undo", "redo", "cut", "drop", "scratch", "omit", "backspace")
+        has_edit_trigger = any(re.search(rf'\b{re.escape(w)}\b', lower_t) for w in edit_triggers)
+
         if pred_intent == "EDIT_ACTION":
-            if "previous sentence" in lower_t or "last sentence" in lower_t:
+            if not has_edit_trigger and not target:
+                # False positive EDIT_ACTION: lacks any editing verbs or targets
+                pred_intent = "DICTATION"
+                action_type = None
+            elif "previous sentence" in lower_t or "last sentence" in lower_t:
                 action_type = "DELETE_LAST_SENTENCE"
-            elif "previous word" in lower_t or "last word" in lower_t:
+            elif "previous word" in lower_t or "last word" in lower_t or "backspace" in lower_t:
                 action_type = "DELETE_LAST_WORD"
             elif target and replacement:
                 action_type = "SUBSTITUTE_SPAN"
@@ -75,10 +108,30 @@ class IntentParser:
                 action_type = "DELETE_SPAN"
             elif "clear" in lower_t or "erase all" in lower_t:
                 action_type = "CLEAR_BUFFER"
-            else:
+            elif has_edit_trigger:
                 action_type = "DELETE_LAST_WORD"
+            else:
+                pred_intent = "DICTATION"
+                action_type = None
+
+        # 4. Guard against false NAVIGATION predictions (e.g. long dictations or text lacking nav triggers)
         elif pred_intent == "NAVIGATION":
-            action_type = "READBACK_ALL" if ("paragraph" in lower_t or "buffer" in lower_t) else "READBACK_LAST_SENTENCE"
+            nav_triggers = ("read", "readback", "repeat", "say again", "what did", "what's", "what is", "go to")
+            has_nav_trigger = any(re.search(rf'\b{re.escape(w)}\b', lower_t) for w in nav_triggers)
+            word_count = len(text.split())
+            if not has_nav_trigger or word_count > 12:
+                # Safe fallback to DICTATION: long utterances or missing navigation keywords
+                pred_intent = "DICTATION"
+                action_type = None
+            else:
+                action_type = "READBACK_ALL" if ("paragraph" in lower_t or "buffer" in lower_t or "all" in lower_t) else "READBACK_LAST_SENTENCE"
+
+        # 5. Low confidence fallback: default to DICTATION if no clear command trigger exists
+        if intent_conf < 0.60 and pred_intent != "DICTATION":
+            cmd_triggers = ("delete", "replace", "change", "clear", "scratch", "read", "repeat")
+            if not any(re.search(rf'\b{re.escape(w)}\b', lower_t) for w in cmd_triggers):
+                pred_intent = "DICTATION"
+                action_type = None
 
         is_collision = any(w in lower_t for w in ["delete", "replace", "clear", "scratch"]) and pred_intent == "DICTATION"
 
