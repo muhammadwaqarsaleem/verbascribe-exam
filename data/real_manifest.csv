@@ -1,0 +1,122 @@
+speaker,id,split,domain,text,path,duration
+ali,113,test,chemistry,isomers share the same molecular formula but differ in structural arrangement,/content/drive/MyDrive/verbascribe/real_16k/ali/113.wav,4.7
+ali,114,test,chemistry,hybridization of orbitals explains the tetrahedral geometry of methane,/content/drive/MyDrive/verbascribe/real_16k/ali/114.wav,5.28
+ali,115,test,chemistry,electronegativity increases across a period and decreases down a group,/content/drive/MyDrive/verbascribe/real_16k/ali/115.wav,5.12
+ali,116,test,chemistry,a titration determines the concentration of an unknown solution using a standard reagent,/content/drive/MyDrive/verbascribe/real_16k/ali/116.wav,6.3
+ali,117,test,chemistry,an exothermic reaction releases heat to the surroundings,/content/drive/MyDrive/verbascribe/real_16k/ali/117.wav,3.94
+ali,118,test,chemistry,catalysts lower the activation energy without being consumed in the reaction,/content/drive/MyDrive/verbascribe/real_16k/ali/118.wav,5.12
+ali,119,test,chemistry,chromatography separates the components of a mixture based on their affinity,/content/drive/MyDrive/verbascribe/real_16k/ali/119.wav,5.67
+ali,120,test,chemistry,enthalpy change measures the heat absorbed or released at constant pressure,/content/drive/MyDrive/verbascribe/real_16k/ali/120.wav,5.75
+ali,17,test,physics,centripetal acceleration points toward the center of a circular path,/content/drive/MyDrive/verbascribe/real_16k/ali/17.wav,5.38
+ali,18,test,physics,angular momentum is conserved when no external torque acts on the system,/content/drive/MyDrive/verbascribe/real_16k/ali/18.wav,5.22
+ali,19,test,physics,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,/content/drive/MyDrive/verbascribe/real_16k/ali/19.wav,6.27
+ali,20,test,physics,resonance occurs when the driving frequency matches the natural frequency of a system,/content/drive/MyDrive/verbascribe/real_16k/ali/20.wav,5.3
+ali,21,test,physics,a fermion obeys the pauli exclusion principle while a boson does not,/content/drive/MyDrive/verbascribe/real_16k/ali/21.wav,5.49
+ali,22,test,physics,the doppler shift changes the observed frequency of a moving wave source,/content/drive/MyDrive/verbascribe/real_16k/ali/22.wav,5.02
+ali,23,test,physics,an inductor opposes changes in current through electromagnetic induction,/content/drive/MyDrive/verbascribe/real_16k/ali/23.wav,4.83
+ali,24,test,physics,gauss law relates electric flux through a closed surface to the enclosed charge,/content/drive/MyDrive/verbascribe/real_16k/ali/24.wav,5.77
+ali,41,test,biology,the endoplasmic reticulum folds proteins and synthesizes lipids,/content/drive/MyDrive/verbascribe/real_16k/ali/41.wav,5.69
+ali,42,test,biology,peptide bonds link amino acids together to form proteins,/content/drive/MyDrive/verbascribe/real_16k/ali/42.wav,4.28
+ali,43,test,biology,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,/content/drive/MyDrive/verbascribe/real_16k/ali/43.wav,8.46
+ali,44,test,biology,the phospholipid bilayer regulates the diffusion of molecules across the membrane,/content/drive/MyDrive/verbascribe/real_16k/ali/44.wav,5.51
+ali,45,test,biology,osmosis moves water across a semipermeable membrane toward higher solute concentration,/content/drive/MyDrive/verbascribe/real_16k/ali/45.wav,9.22
+ali,46,test,biology,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,/content/drive/MyDrive/verbascribe/real_16k/ali/46.wav,6.71
+ali,47,test,biology,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,/content/drive/MyDrive/verbascribe/real_16k/ali/47.wav,6.48
+ali,48,test,biology,mutations in the genome can be silent missense or nonsense,/content/drive/MyDrive/verbascribe/real_16k/ali/48.wav,5.51
+ali,65,test,cs,the quicksort average case time complexity evaluates to big O of n log n,/content/drive/MyDrive/verbascribe/real_16k/ali/65.wav,6.58
+ali,66,test,cs,tokenization splits raw text into smaller units for language processing,/content/drive/MyDrive/verbascribe/real_16k/ali/66.wav,6.84
+ali,67,test,cs,dijkstra algorithm finds the shortest path in a graph with non negative weights,/content/drive/MyDrive/verbascribe/real_16k/ali/67.wav,5.83
+ali,68,test,cs,the transmission control protocol guarantees reliable ordered delivery of packets,/content/drive/MyDrive/verbascribe/real_16k/ali/68.wav,5.88
+ali,69,test,cs,normalization reduces redundancy in a relational database schema,/content/drive/MyDrive/verbascribe/real_16k/ali/69.wav,5.22
+ali,70,test,cs,recursion solves a problem by reducing it to smaller instances of itself,/content/drive/MyDrive/verbascribe/real_16k/ali/70.wav,5.22
+ali,71,test,cs,asymmetric encryption uses a public key and a private key,/content/drive/MyDrive/verbascribe/real_16k/ali/71.wav,4.21
+ali,72,test,cs,a compiler translates source code into machine instructions,/content/drive/MyDrive/verbascribe/real_16k/ali/72.wav,3.94
+ali,89,test,math,a function is continuous if small changes in input cause small changes in output,/content/drive/MyDrive/verbascribe/real_16k/ali/89.wav,5.9
+ali,90,test,math,the central limit theorem states that sample means approach a normal distribution,/content/drive/MyDrive/verbascribe/real_16k/ali/90.wav,5.72
+ali,91,test,math,the laplace transform converts a differential equation into an algebraic equation,/content/drive/MyDrive/verbascribe/real_16k/ali/91.wav,5.3
+ali,92,test,math,the fundamental theorem of calculus links differentiation and integration,/content/drive/MyDrive/verbascribe/real_16k/ali/92.wav,5.07
+ali,93,test,math,the gradient of a scalar field points in the direction of greatest increase,/content/drive/MyDrive/verbascribe/real_16k/ali/93.wav,4.88
+ali,94,test,math,a matrix is invertible if and only if its determinant is nonzero,/content/drive/MyDrive/verbascribe/real_16k/ali/94.wav,5.62
+ali,95,test,math,a differential equation relates a function to its derivatives,/content/drive/MyDrive/verbascribe/real_16k/ali/95.wav,4.28
+ali,96,test,math,the determinant of an orthogonal matrix is either positive one or negative one,/content/drive/MyDrive/verbascribe/real_16k/ali/96.wav,5.38
+waqar,1,train,physics,the capacitance of a parallel plate capacitor depends on plate area and separation,/content/drive/MyDrive/verbascribe/real_16k/waqar/1.wav,8.17
+waqar,100,train,chemistry,the rate law expresses reaction speed as a function of reactant concentration,/content/drive/MyDrive/verbascribe/real_16k/waqar/100.wav,6.02
+waqar,101,train,chemistry,the avogadro constant defines the number of particles in one mole,/content/drive/MyDrive/verbascribe/real_16k/waqar/101.wav,5.18
+waqar,102,train,chemistry,covalent bonds form when atoms share pairs of electrons,/content/drive/MyDrive/verbascribe/real_16k/waqar/102.wav,4.54
+waqar,103,train,chemistry,the stoichiometric ratio determines the limiting reagent in a reaction,/content/drive/MyDrive/verbascribe/real_16k/waqar/103.wav,5.74
+waqar,104,train,chemistry,oxidation involves the loss of electrons while reduction involves the gain of electrons,/content/drive/MyDrive/verbascribe/real_16k/waqar/104.wav,5.89
+waqar,113,test,chemistry,isomers share the same molecular formula but differ in structural arrangement,/content/drive/MyDrive/verbascribe/real_16k/waqar/113.wav,5.85
+waqar,114,test,chemistry,hybridization of orbitals explains the tetrahedral geometry of methane,/content/drive/MyDrive/verbascribe/real_16k/waqar/114.wav,6.06
+waqar,115,test,chemistry,electronegativity increases across a period and decreases down a group,/content/drive/MyDrive/verbascribe/real_16k/waqar/115.wav,5.01
+waqar,17,test,physics,centripetal acceleration points toward the center of a circular path,/content/drive/MyDrive/verbascribe/real_16k/waqar/17.wav,5.16
+waqar,18,test,physics,angular momentum is conserved when no external torque acts on the system,/content/drive/MyDrive/verbascribe/real_16k/waqar/18.wav,6.23
+waqar,19,test,physics,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,/content/drive/MyDrive/verbascribe/real_16k/waqar/19.wav,6.21
+waqar,2,train,physics,the wavelength of a particle is inversely proportional to its momentum,/content/drive/MyDrive/verbascribe/real_16k/waqar/2.wav,6.29
+waqar,25,train,biology,the krebs cycle oxidizes acetyl coenzyme A to produce electron carriers,/content/drive/MyDrive/verbascribe/real_16k/waqar/25.wav,8.7
+waqar,26,train,biology,antibodies bind to specific antigens to neutralize pathogens,/content/drive/MyDrive/verbascribe/real_16k/waqar/26.wav,5.76
+waqar,27,train,biology,allosteric regulation changes enzyme activity through binding at a distant site,/content/drive/MyDrive/verbascribe/real_16k/waqar/27.wav,7.87
+waqar,28,train,biology,chloroplasts contain thylakoid membranes where the light reactions take place,/content/drive/MyDrive/verbascribe/real_16k/waqar/28.wav,5.97
+waqar,29,train,biology,ribosomes translate messenger RNA into polypeptide chains during translation,/content/drive/MyDrive/verbascribe/real_16k/waqar/29.wav,6.72
+waqar,3,train,physics,kinetic energy equals half mass times velocity squared,/content/drive/MyDrive/verbascribe/real_16k/waqar/3.wav,6.29
+waqar,30,train,biology,stem cells can differentiate into specialized cell types,/content/drive/MyDrive/verbascribe/real_16k/waqar/30.wav,4.84
+waqar,31,train,biology,transcription copies a gene from deoxyribonucleic acid into messenger RNA,/content/drive/MyDrive/verbascribe/real_16k/waqar/31.wav,7.27
+waqar,32,train,biology,the hippocampus plays a central role in the consolidation of memory,/content/drive/MyDrive/verbascribe/real_16k/waqar/32.wav,4.69
+waqar,4,train,physics,the second law of thermodynamics states that entropy never decreases in a closed system,/content/drive/MyDrive/verbascribe/real_16k/waqar/4.wav,7.34
+waqar,41,test,biology,the endoplasmic reticulum folds proteins and synthesizes lipids,/content/drive/MyDrive/verbascribe/real_16k/waqar/41.wav,6.34
+waqar,42,test,biology,peptide bonds link amino acids together to form proteins,/content/drive/MyDrive/verbascribe/real_16k/waqar/42.wav,5.01
+waqar,43,test,biology,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,/content/drive/MyDrive/verbascribe/real_16k/waqar/43.wav,6.63
+waqar,49,train,cs,a binary heap supports insertion and extraction of the minimum in logarithmic time,/content/drive/MyDrive/verbascribe/real_16k/waqar/49.wav,6.34
+waqar,5,train,physics,the bernoulli equation relates pressure velocity and height in a flowing fluid,/content/drive/MyDrive/verbascribe/real_16k/waqar/5.wav,6.72
+waqar,50,train,cs,polymorphism allows objects of different classes to respond to the same method call,/content/drive/MyDrive/verbascribe/real_16k/waqar/50.wav,6.14
+waqar,51,train,cs,overfitting happens when a model memorizes noise in the training data,/content/drive/MyDrive/verbascribe/real_16k/waqar/51.wav,5.1
+waqar,52,train,cs,a hash table resolves collisions using chaining or open addressing,/content/drive/MyDrive/verbascribe/real_16k/waqar/52.wav,5.35
+waqar,53,train,cs,a foreign key enforces referential integrity between two tables,/content/drive/MyDrive/verbascribe/real_16k/waqar/53.wav,5.27
+waqar,54,train,cs,backpropagation computes gradients of the loss with respect to network weights,/content/drive/MyDrive/verbascribe/real_16k/waqar/54.wav,5.93
+waqar,55,train,cs,a convolutional neural network applies learnable filters to extract spatial features,/content/drive/MyDrive/verbascribe/real_16k/waqar/55.wav,5.85
+waqar,56,train,cs,a red black tree preserves balance through rotations after every insertion,/content/drive/MyDrive/verbascribe/real_16k/waqar/56.wav,5.91
+waqar,6,train,physics,the photoelectric effect demonstrates the particle nature of light,/content/drive/MyDrive/verbascribe/real_16k/waqar/6.wav,5.8
+waqar,65,test,cs,the quicksort average case time complexity evaluates to big O of n log n,/content/drive/MyDrive/verbascribe/real_16k/waqar/65.wav,6.55
+waqar,66,test,cs,tokenization splits raw text into smaller units for language processing,/content/drive/MyDrive/verbascribe/real_16k/waqar/66.wav,5.31
+waqar,67,test,cs,dijkstra algorithm finds the shortest path in a graph with non negative weights,/content/drive/MyDrive/verbascribe/real_16k/waqar/67.wav,5.61
+waqar,7,train,physics,refraction occurs when a wave changes speed at the boundary between two media,/content/drive/MyDrive/verbascribe/real_16k/waqar/7.wav,7.34
+waqar,73,train,math,the logarithm is the inverse of the exponential function,/content/drive/MyDrive/verbascribe/real_16k/waqar/73.wav,4.52
+waqar,74,train,math,a sequence is convergent if its limit exists and is finite,/content/drive/MyDrive/verbascribe/real_16k/waqar/74.wav,5.18
+waqar,75,train,math,the variance of the sum of independent random variables is the sum of their variances,/content/drive/MyDrive/verbascribe/real_16k/waqar/75.wav,6.19
+waqar,76,train,math,a vector space is closed under addition and scalar multiplication,/content/drive/MyDrive/verbascribe/real_16k/waqar/76.wav,5.16
+waqar,77,train,math,the eigenvectors of a symmetric matrix are mutually orthogonal,/content/drive/MyDrive/verbascribe/real_16k/waqar/77.wav,5.33
+waqar,78,train,math,a bijection is a function that is both injective and surjective,/content/drive/MyDrive/verbascribe/real_16k/waqar/78.wav,5.63
+waqar,79,train,math,a null hypothesis is rejected when the p value falls below the significance level,/content/drive/MyDrive/verbascribe/real_16k/waqar/79.wav,6.66
+waqar,8,train,physics,the schrodinger equation describes wave function evolution over time,/content/drive/MyDrive/verbascribe/real_16k/waqar/8.wav,7.08
+waqar,80,train,math,a permutation counts ordered arrangements while a combination ignores order,/content/drive/MyDrive/verbascribe/real_16k/waqar/80.wav,5.85
+waqar,89,test,math,a function is continuous if small changes in input cause small changes in output,/content/drive/MyDrive/verbascribe/real_16k/waqar/89.wav,5.48
+waqar,90,test,math,the central limit theorem states that sample means approach a normal distribution,/content/drive/MyDrive/verbascribe/real_16k/waqar/90.wav,5.59
+waqar,91,test,math,the laplace transform converts a differential equation into an algebraic equation,/content/drive/MyDrive/verbascribe/real_16k/waqar/91.wav,5.5
+waqar,97,train,chemistry,an ionic bond results from the electrostatic attraction between cations and anions,/content/drive/MyDrive/verbascribe/real_16k/waqar/97.wav,6.51
+waqar,98,train,chemistry,a polymer is formed by repeated linking of monomer units,/content/drive/MyDrive/verbascribe/real_16k/waqar/98.wav,5.18
+waqar,99,train,chemistry,a nucleophile donates an electron pair to form a new covalent bond,/content/drive/MyDrive/verbascribe/real_16k/waqar/99.wav,5.44
+saad,108,train,chemistry,the gibbs free energy predicts the spontaneity of a chemical process,/content/drive/MyDrive/verbascribe/real_16k/saad/108.wav,7.7
+saad,109,train,chemistry,the periodic table arranges elements by increasing atomic number,/content/drive/MyDrive/verbascribe/real_16k/saad/109.wav,5.29
+saad,110,train,chemistry,a buffer solution resists changes in ph when small amounts of acid are added,/content/drive/MyDrive/verbascribe/real_16k/saad/110.wav,6.95
+saad,111,train,chemistry,valence electrons determine the chemical reactivity of an element,/content/drive/MyDrive/verbascribe/real_16k/saad/111.wav,4.91
+saad,112,train,chemistry,the ph of a solution is the negative logarithm of the hydrogen ion concentration,/content/drive/MyDrive/verbascribe/real_16k/saad/112.wav,7.21
+saad,118,test,chemistry,catalysts lower the activation energy without being consumed in the reaction,/content/drive/MyDrive/verbascribe/real_16k/saad/118.wav,6.06
+saad,119,test,chemistry,chromatography separates the components of a mixture based on their affinity,/content/drive/MyDrive/verbascribe/real_16k/saad/119.wav,6.08
+saad,12,train,physics,a superconductor expels magnetic flux below its critical temperature,/content/drive/MyDrive/verbascribe/real_16k/saad/12.wav,5.46
+saad,120,test,chemistry,enthalpy change measures the heat absorbed or released at constant pressure,/content/drive/MyDrive/verbascribe/real_16k/saad/120.wav,6.68
+saad,13,train,physics,the heisenberg uncertainty principle limits simultaneous knowledge of position and momentum,/content/drive/MyDrive/verbascribe/real_16k/saad/13.wav,6.74
+saad,14,train,physics,the eigenvalue of the hamiltonian operator determines the energy of the quantum state,/content/drive/MyDrive/verbascribe/real_16k/saad/14.wav,6.55
+saad,15,train,physics,entropy measures the degree of thermal disorder within an isolated system,/content/drive/MyDrive/verbascribe/real_16k/saad/15.wav,5.76
+saad,16,train,physics,polarization restricts the oscillation of a light wave to a single plane,/content/drive/MyDrive/verbascribe/real_16k/saad/16.wav,5.48
+saad,22,test,physics,the doppler shift changes the observed frequency of a moving wave source,/content/drive/MyDrive/verbascribe/real_16k/saad/22.wav,4.91
+saad,23,test,physics,an inductor opposes changes in current through electromagnetic induction,/content/drive/MyDrive/verbascribe/real_16k/saad/23.wav,6.68
+saad,24,test,physics,gauss law relates electric flux through a closed surface to the enclosed charge,/content/drive/MyDrive/verbascribe/real_16k/saad/24.wav,6.14
+saad,36,train,biology,the nephron filters blood and produces urine in the kidney,/content/drive/MyDrive/verbascribe/real_16k/saad/36.wav,4.63
+saad,37,train,biology,enzymes accelerate biochemical reactions by lowering the activation energy,/content/drive/MyDrive/verbascribe/real_16k/saad/37.wav,6.63
+saad,38,train,biology,mitochondria generate adenosine triphosphate through oxidative phosphorylation,/content/drive/MyDrive/verbascribe/real_16k/saad/38.wav,7.21
+saad,39,train,biology,natural selection favors heritable traits that increase reproductive success,/content/drive/MyDrive/verbascribe/real_16k/saad/39.wav,6.34
+saad,40,train,biology,symbiosis describes a close long term interaction between two different species,/content/drive/MyDrive/verbascribe/real_16k/saad/40.wav,6.4
+saad,46,test,biology,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,/content/drive/MyDrive/verbascribe/real_16k/saad/46.wav,6.81
+saad,47,test,biology,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,/content/drive/MyDrive/verbascribe/real_16k/saad/47.wav,6.89
+saad,48,test,biology,mutations in the genome can be silent missense or nonsense,/content/drive/MyDrive/verbascribe/real_16k/saad/48.wav,5.1
+saad,60,train,cs,the gradient descent algorithm updates parameters in the direction of steepest decrease,/content/drive/MyDrive/verbascribe/real_16k/saad/60.wav,6.4
+saad,61,train,cs,dynamic programming stores subproblem solutions to avoid redundant computation,/content/drive/MyDrive/verbascribe/real_16k/saad/61.wav,6.42

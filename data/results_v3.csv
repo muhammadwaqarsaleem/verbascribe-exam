@@ -1,0 +1,193 @@
+model,speaker,id,ref,hyp,errors,n_ref,kw_total,kw_miss,group
+base,ali,113,isomers share the same molecular formula but differ in structural arrangement,isomer shared the same molecular formula but differ in structural arrangement,2,11,1,1,ali_40
+base,ali,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,ali_40
+base,ali,115,electronegativity increases across a period and decreases down a group,electro negativity increases across a period and decreases down a group,2,10,1,1,ali_40
+base,ali,116,a titration determines the concentration of an unknown solution using a standard reagent,our dilation determines the concentration of an unknown solution using a standard reagent,2,13,2,1,ali_40
+base,ali,117,an exothermic reaction releases heat to the surroundings,an exothermic reaction releases here to these surroundings,2,8,1,0,ali_40
+base,ali,118,catalysts lower the activation energy without being consumed in the reaction,cattleists lower reactivation energy without being consumed in the reaction,3,11,1,1,ali_40
+base,ali,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,ali_40
+base,ali,120,enthalpy change measures the heat absorbed or released at constant pressure,enthalpi changes may hear z heat absorbed or released at constant pressure,5,11,1,1,ali_40
+base,ali,17,centripetal acceleration points toward the center of a circular path,centribural acceleration points towards the center of a circular path,2,10,1,1,ali_40
+base,ali,18,angular momentum is conserved when no external torque acts on the system,angular momentum is conserved when no external torque acts on the system,0,12,1,0,ali_40
+base,ali,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nuclear fusion reduces energy by splitting a heavy nucleus into lighter fragments,2,12,2,1,ali_40
+base,ali,20,resonance occurs when the driving frequency matches the natural frequency of a system,residence occurs when the driving frequency matches in a short frequency of a system,4,13,0,0,ali_40
+base,ali,21,a fermion obeys the pauli exclusion principle while a boson does not,afermion obeys the polyexclusion principle while a boson does not,4,12,3,2,ali_40
+base,ali,22,the doppler shift changes the observed frequency of a moving wave source,the doppler shift changes the observed frequency of a moving wave source,0,12,1,0,ali_40
+base,ali,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,ali_40
+base,ali,24,gauss law relates electric flux through a closed surface to the enclosed charge,horsesla relates electric flux through a closed surface to the enclosed charge,2,13,2,1,ali_40
+base,ali,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum falls proteins and synthesis lipids,2,8,2,0,ali_40
+base,ali,42,peptide bonds link amino acids together to form proteins,peptide bones link amino acids together to form proteins,1,9,1,0,ali_40
+base,ali,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes unused friend by adding nucleotides to the three prime end,3,14,2,0,ali_40
+base,ali,44,the phospholipid bilayer regulates the diffusion of molecules across the membrane,the phospholipate bilayer regulates the diffusion of molecules across the membrane,1,11,2,1,ali_40
+base,ali,45,osmosis moves water across a semipermeable membrane toward higher solute concentration,osmosis moves water across a semi permeable membrane toward higher solute concentration,2,11,3,1,ali_40
+base,ali,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosenesis converts carbon dioxide and water in the glucose using chlorophyll,3,10,2,1,ali_40
+base,ali,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,ali_40
+base,ali,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be silent missense or nonsense,0,10,3,0,ali_40
+base,ali,65,the quicksort average case time complexity evaluates to big o of n log n,the quick solt average case time complexity evaluates to big o of n log n,2,14,1,1,ali_40
+base,ali,66,tokenization splits raw text into smaller units for language processing,tokenization splits raw text into smaller units for language processing,0,10,1,0,ali_40
+base,ali,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,thus castro algorithm finds the shortest path in a graph with no negative weights,3,13,1,1,ali_40
+base,ali,68,the transmission control protocol guarantees reliable ordered delivery of packets,the transmission control protocol grantee is reliable ordered really off packets,4,10,0,0,ali_40
+base,ali,69,normalization reduces redundancy in a relational database schema,normalization reduces redundancy in a relational database schema,0,8,0,0,ali_40
+base,ali,70,recursion solves a problem by reducing it to smaller instances of itself,recursion solves a problem by reducing it to smaller instances of itself,0,12,0,0,ali_40
+base,ali,71,asymmetric encryption uses a public key and a private key,asmetric encryption uses a public key and a private key,1,10,2,1,ali_40
+base,ali,72,a compiler translates source code into machine instructions,a compiler translates source code into machine instructions,0,8,0,0,ali_40
+base,ali,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input causes small changes in output,1,14,0,0,ali_40
+base,ali,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem shares that sample means approach a normal distribution,1,12,0,0,ali_40
+base,ali,91,the laplace transform converts a differential equation into an algebraic equation,the laplace transform converts a differential equation into an algebraic equation,0,11,2,0,ali_40
+base,ali,92,the fundamental theorem of calculus links differentiation and integration,the fundamental theorem of calculus links differentiation and integration,0,9,1,0,ali_40
+base,ali,93,the gradient of a scalar field points in the direction of greatest increase,the gradient of a scalar field points in the direction of greatest increase,0,13,0,0,ali_40
+base,ali,94,a matrix is invertible if and only if its determinant is nonzero,a matrix is invertible if and only if its determinant is non zero,2,12,2,0,ali_40
+base,ali,95,a differential equation relates a function to its derivatives,a differential equation relates a function to its derivatives,0,9,0,0,ali_40
+base,ali,96,the determinant of an orthogonal matrix is either positive one or negative one,the determinant of an orthogonal matrix is either positive one or negative one,0,13,2,0,ali_40
+base,waqar,113,isomers share the same molecular formula but differ in structural arrangement,isomers share the same molecular formula but differ in structural arrangement,0,11,1,0,waqar_saad_24
+base,waqar,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,waqar_saad_24
+base,waqar,115,electronegativity increases across a period and decreases down a group,electro negativity increases across a period and decreases down a group,2,10,1,1,waqar_saad_24
+base,waqar,17,centripetal acceleration points toward the center of a circular path,centripetal acceleration points towards the center of a circular path,1,10,1,0,waqar_saad_24
+base,waqar,18,angular momentum is conserved when no external torque acts on the system,angolan momentum is conserved when no external torque acts on the system,1,12,1,0,waqar_saad_24
+base,waqar,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,0,12,2,0,waqar_saad_24
+base,waqar,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum folds proteins and synthesizes lipids,0,8,2,0,waqar_saad_24
+base,waqar,42,peptide bonds link amino acids together to form proteins,peptide bonds link amino acids together to form proteins,0,9,1,0,waqar_saad_24
+base,waqar,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,0,14,2,0,waqar_saad_24
+base,waqar,65,the quicksort average case time complexity evaluates to big o of n log n,the quicksord average case time complexity evaluates to big o of n log n,1,14,1,1,waqar_saad_24
+base,waqar,66,tokenization splits raw text into smaller units for language processing,tokenization splits raw text into smaller units for language processing,0,10,1,0,waqar_saad_24
+base,waqar,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,digyectra algorithm finds the shortest path in a graph with non agressive weights,2,13,1,1,waqar_saad_24
+base,waqar,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input cause small changes in output,0,14,0,0,waqar_saad_24
+base,waqar,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem states that sample means approach a normal distribution,0,12,0,0,waqar_saad_24
+base,waqar,91,the laplace transform converts a differential equation into an algebraic equation,dallaplast transform converts a differential equation into an algebraic equation,2,11,2,1,waqar_saad_24
+base,saad,118,catalysts lower the activation energy without being consumed in the reaction,catalysts lower the activation energy without being consumed in the reaction,0,11,1,0,waqar_saad_24
+base,saad,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,waqar_saad_24
+base,saad,120,enthalpy change measures the heat absorbed or released at constant pressure,entropy change measures the heat absorbed or released at constant pressure,1,11,1,1,waqar_saad_24
+base,saad,22,the doppler shift changes the observed frequency of a moving wave source,the doppler shift changes the observed frequency of a moving wave source,0,12,1,0,waqar_saad_24
+base,saad,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,waqar_saad_24
+base,saad,24,gauss law relates electric flux through a closed surface to the enclosed charge,gauss law relates electric flux through a closed surface to the enclosed charge,0,13,2,0,waqar_saad_24
+base,saad,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,0,10,2,0,waqar_saad_24
+base,saad,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,waqar_saad_24
+base,saad,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be silent missiles or nonsense,1,10,3,1,waqar_saad_24
+v2_tts,ali,113,isomers share the same molecular formula but differ in structural arrangement,isomers shared the same molecular formula but differ in structural arrangement,1,11,1,0,ali_40
+v2_tts,ali,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,ali_40
+v2_tts,ali,115,electronegativity increases across a period and decreases down a group,electronagradivity increases across a period and decreases down a group,1,10,1,1,ali_40
+v2_tts,ali,116,a titration determines the concentration of an unknown solution using a standard reagent,a dilation determines the concentration of an unknown solution using a standard reagent,1,13,2,1,ali_40
+v2_tts,ali,117,an exothermic reaction releases heat to the surroundings,an exothermic reaction releases here to the surroundings,1,8,1,0,ali_40
+v2_tts,ali,118,catalysts lower the activation energy without being consumed in the reaction,catalyst lower the activation energy without being consumed in the reaction,1,11,1,1,ali_40
+v2_tts,ali,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,ali_40
+v2_tts,ali,120,enthalpy change measures the heat absorbed or released at constant pressure,enthalpy changes may hear z heat absorbed or released at constant pressure,4,11,1,0,ali_40
+v2_tts,ali,17,centripetal acceleration points toward the center of a circular path,centripetral acceleration points towards the center of a circular path,2,10,1,1,ali_40
+v2_tts,ali,18,angular momentum is conserved when no external torque acts on the system,angular momentum is conserved when no external torque acts on the system,0,12,1,0,ali_40
+v2_tts,ali,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nucleophian reduces energy by splitting a heavy nucleus into lighter fragments,3,12,2,1,ali_40
+v2_tts,ali,20,resonance occurs when the driving frequency matches the natural frequency of a system,resonance occurs when the driving frequency matches the natural frequency of a system,0,13,0,0,ali_40
+v2_tts,ali,21,a fermion obeys the pauli exclusion principle while a boson does not,afermion obeys the polyexclusion principle while a boson does not,4,12,3,2,ali_40
+v2_tts,ali,22,the doppler shift changes the observed frequency of a moving wave source,the doppler shift changes the observed frequency of a moving wave source,0,12,1,0,ali_40
+v2_tts,ali,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,ali_40
+v2_tts,ali,24,gauss law relates electric flux through a closed surface to the enclosed charge,horsesla relates electric flux through a closed surface to the enclosed charge,2,13,2,1,ali_40
+v2_tts,ali,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum falls proteins and synthesis lipids,2,8,2,0,ali_40
+v2_tts,ali,42,peptide bonds link amino acids together to form proteins,peptide bonds link amino acids together to form proteins,0,9,1,0,ali_40
+v2_tts,ali,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes unused strand by adding nucleotides to the three prime end,2,14,2,0,ali_40
+v2_tts,ali,44,the phospholipid bilayer regulates the diffusion of molecules across the membrane,the phospholipid bilayer regulates the diffusion of molecules across the membrane,0,11,2,0,ali_40
+v2_tts,ali,45,osmosis moves water across a semipermeable membrane toward higher solute concentration,osmosis moves water across a semi permeable membrane toward higher solute concentration,2,11,3,1,ali_40
+v2_tts,ali,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosynthesis converts carbon dioxide and water in blue coils using chlorophyll,3,10,2,0,ali_40
+v2_tts,ali,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,ali_40
+v2_tts,ali,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be silent missense or nonsense,0,10,3,0,ali_40
+v2_tts,ali,65,the quicksort average case time complexity evaluates to big o of n log n,the quicksort average case time complexity evaluates to big o of n log n,0,14,1,0,ali_40
+v2_tts,ali,66,tokenization splits raw text into smaller units for language processing,tokenizations splits row text into smaller units for language processing,2,10,1,1,ali_40
+v2_tts,ali,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,does castral algorithm finds the shortest path in a graph with no negative weights,3,13,1,1,ali_40
+v2_tts,ali,68,the transmission control protocol guarantees reliable ordered delivery of packets,the transmission control protocol grantees reliable ordered really of packets,2,10,0,0,ali_40
+v2_tts,ali,69,normalization reduces redundancy in a relational database schema,normalization reduces redundancy in a relational database schema,0,8,0,0,ali_40
+v2_tts,ali,70,recursion solves a problem by reducing it to smaller instances of itself,recursion solves a problem by reducing it to smaller instances of itself,0,12,0,0,ali_40
+v2_tts,ali,71,asymmetric encryption uses a public key and a private key,asymmetric encryption uses a public key and a private key,0,10,2,0,ali_40
+v2_tts,ali,72,a compiler translates source code into machine instructions,a compiler translates source code into machine instructions,0,8,0,0,ali_40
+v2_tts,ali,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input causes small changes in output,1,14,0,0,ali_40
+v2_tts,ali,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem shares that sample means approach a normal distribution,1,12,0,0,ali_40
+v2_tts,ali,91,the laplace transform converts a differential equation into an algebraic equation,the lapelast transform converts a differential equation into an algebraic equation,1,11,2,1,ali_40
+v2_tts,ali,92,the fundamental theorem of calculus links differentiation and integration,the fundamental theorem of calculus links differentiation and integration,0,9,1,0,ali_40
+v2_tts,ali,93,the gradient of a scalar field points in the direction of greatest increase,the gradient of a scalar field points in the direction of greatest increase,0,13,0,0,ali_40
+v2_tts,ali,94,a matrix is invertible if and only if its determinant is nonzero,a matrix is invertible if and only if its determinant is non zero,2,12,2,0,ali_40
+v2_tts,ali,95,a differential equation relates a function to its derivatives,a differential equation relates a function to its derivatives,0,9,0,0,ali_40
+v2_tts,ali,96,the determinant of an orthogonal matrix is either positive one or negative one,the determinant of an orthogonal matrix is either positive one or negative one,0,13,2,0,ali_40
+v2_tts,waqar,113,isomers share the same molecular formula but differ in structural arrangement,isomers share the same molecular formula but differ in structural arrangement,0,11,1,0,waqar_saad_24
+v2_tts,waqar,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,waqar_saad_24
+v2_tts,waqar,115,electronegativity increases across a period and decreases down a group,electronegativity increases across a period and decreases down a group,0,10,1,0,waqar_saad_24
+v2_tts,waqar,17,centripetal acceleration points toward the center of a circular path,centripetal acceleration points towards the center of a circular path,1,10,1,0,waqar_saad_24
+v2_tts,waqar,18,angular momentum is conserved when no external torque acts on the system,angular momentum is conserved when no external torque acts on the system,0,12,1,0,waqar_saad_24
+v2_tts,waqar,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,0,12,2,0,waqar_saad_24
+v2_tts,waqar,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum folds proteins and synthesizes lipids,0,8,2,0,waqar_saad_24
+v2_tts,waqar,42,peptide bonds link amino acids together to form proteins,peptide bonds link amino acids together to form proteins,0,9,1,0,waqar_saad_24
+v2_tts,waqar,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,0,14,2,0,waqar_saad_24
+v2_tts,waqar,65,the quicksort average case time complexity evaluates to big o of n log n,the quicksord average case time complexity evaluates to big o of n log n,1,14,1,1,waqar_saad_24
+v2_tts,waqar,66,tokenization splits raw text into smaller units for language processing,tokenization splits raw text into smaller units for language processing,0,10,1,0,waqar_saad_24
+v2_tts,waqar,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,digester algorithm finds the shortest path in a graph with non egressive weights,2,13,1,1,waqar_saad_24
+v2_tts,waqar,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input cause small changes in output,0,14,0,0,waqar_saad_24
+v2_tts,waqar,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem states that sample means approach a normal distribution,0,12,0,0,waqar_saad_24
+v2_tts,waqar,91,the laplace transform converts a differential equation into an algebraic equation,d alleplast transform converts a differential equation into an algebraic equation,2,11,2,1,waqar_saad_24
+v2_tts,saad,118,catalysts lower the activation energy without being consumed in the reaction,catalysts lower the activation energy without being consumed in the reaction,0,11,1,0,waqar_saad_24
+v2_tts,saad,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,waqar_saad_24
+v2_tts,saad,120,enthalpy change measures the heat absorbed or released at constant pressure,antherapy change measures the heat absorbed or released at constant pressure,1,11,1,1,waqar_saad_24
+v2_tts,saad,22,the doppler shift changes the observed frequency of a moving wave source,the doctor shift changes the observed frequency of a moving wave source,1,12,1,1,waqar_saad_24
+v2_tts,saad,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,waqar_saad_24
+v2_tts,saad,24,gauss law relates electric flux through a closed surface to the enclosed charge,gossil relates electric flux through a closed surface to the enclosed charge,2,13,2,1,waqar_saad_24
+v2_tts,saad,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,0,10,2,0,waqar_saad_24
+v2_tts,saad,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,waqar_saad_24
+v2_tts,saad,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be seismic miscence or nonsense,2,10,3,1,waqar_saad_24
+v3_tts_real,ali,113,isomers share the same molecular formula but differ in structural arrangement,isomers shared the same molecular formula but differ in structural arrangement,1,11,1,0,ali_40
+v3_tts_real,ali,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,ali_40
+v3_tts_real,ali,115,electronegativity increases across a period and decreases down a group,electronagradivity increases across a period and decreases down a grove,2,10,1,1,ali_40
+v3_tts_real,ali,116,a titration determines the concentration of an unknown solution using a standard reagent,a dilation determines the concentration of an unknown solution using a standard reagent,1,13,2,1,ali_40
+v3_tts_real,ali,117,an exothermic reaction releases heat to the surroundings,an exothermic reaction releases here to these surroundings,2,8,1,0,ali_40
+v3_tts_real,ali,118,catalysts lower the activation energy without being consumed in the reaction,catalyst lower the activation energy without being consumed in the reaction,1,11,1,1,ali_40
+v3_tts_real,ali,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,ali_40
+v3_tts_real,ali,120,enthalpy change measures the heat absorbed or released at constant pressure,enthalpy changes may hear z heat absorbed or released at constant pressure,4,11,1,0,ali_40
+v3_tts_real,ali,17,centripetal acceleration points toward the center of a circular path,centrividal acceleration points to the center of a circular path,2,10,1,1,ali_40
+v3_tts_real,ali,18,angular momentum is conserved when no external torque acts on the system,angular momentum is conserved when no external torque acts on the system,0,12,1,0,ali_40
+v3_tts_real,ali,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nucleophian reduces energy by splitting a heavy nucleus into lighter fragments,3,12,2,1,ali_40
+v3_tts_real,ali,20,resonance occurs when the driving frequency matches the natural frequency of a system,resonance occurs when the driving frequency matches the natural frequency of a system,0,13,0,0,ali_40
+v3_tts_real,ali,21,a fermion obeys the pauli exclusion principle while a boson does not,a fermion obeys the poly exclusion principle while a boson does not,1,12,3,1,ali_40
+v3_tts_real,ali,22,the doppler shift changes the observed frequency of a moving wave source,the doppler shift changes the observed frequency of a moving wave source,0,12,1,0,ali_40
+v3_tts_real,ali,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,ali_40
+v3_tts_real,ali,24,gauss law relates electric flux through a closed surface to the enclosed charge,horsesla relates electric flux through a closed surface to the enclosed charge,2,13,2,1,ali_40
+v3_tts_real,ali,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum falls proteins and synthesis lipids,2,8,2,0,ali_40
+v3_tts_real,ali,42,peptide bonds link amino acids together to form proteins,peptide bonds link amino acids together to form proteins,0,9,1,0,ali_40
+v3_tts_real,ali,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes unused friend by adding nucleotides to the three prime end,3,14,2,0,ali_40
+v3_tts_real,ali,44,the phospholipid bilayer regulates the diffusion of molecules across the membrane,the phospholapid bilayer regulates the diffusion of molecules across the membrane,1,11,2,1,ali_40
+v3_tts_real,ali,45,osmosis moves water across a semipermeable membrane toward higher solute concentration,osmosis moves water across a semi permeable membrane toward higher solute concentration,2,11,3,1,ali_40
+v3_tts_real,ali,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosynthesis converts carbon dioxide and water in blue coils using chlorophyll,3,10,2,0,ali_40
+v3_tts_real,ali,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,ali_40
+v3_tts_real,ali,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be silent missense or nonsense,0,10,3,0,ali_40
+v3_tts_real,ali,65,the quicksort average case time complexity evaluates to big o of n log n,the quicksort average case time complexity evaluates to big o of n log n,0,14,1,0,ali_40
+v3_tts_real,ali,66,tokenization splits raw text into smaller units for language processing,tokenizations splits row text into smaller units for language processing,2,10,1,1,ali_40
+v3_tts_real,ali,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,does castral algorithm finds the shortest path in a graph with no negative weights,3,13,1,1,ali_40
+v3_tts_real,ali,68,the transmission control protocol guarantees reliable ordered delivery of packets,the transmission control protocol grantees reliable ordered really of packets,2,10,0,0,ali_40
+v3_tts_real,ali,69,normalization reduces redundancy in a relational database schema,normalization reduces redundancy in a relational database schema,0,8,0,0,ali_40
+v3_tts_real,ali,70,recursion solves a problem by reducing it to smaller instances of itself,recursion solves a problem by reducing it to smaller instances of itself,0,12,0,0,ali_40
+v3_tts_real,ali,71,asymmetric encryption uses a public key and a private key,asymmetric encryption uses a public key and a private key,0,10,2,0,ali_40
+v3_tts_real,ali,72,a compiler translates source code into machine instructions,a compiler translates source code into machine instructions,0,8,0,0,ali_40
+v3_tts_real,ali,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input causes small changes in output,1,14,0,0,ali_40
+v3_tts_real,ali,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem shares that sample means approach a normal distribution,1,12,0,0,ali_40
+v3_tts_real,ali,91,the laplace transform converts a differential equation into an algebraic equation,the lapelast transform converts a differential equation into an algebraic equation,1,11,2,1,ali_40
+v3_tts_real,ali,92,the fundamental theorem of calculus links differentiation and integration,the fundamental theorem of calculus links differentiation and integration,0,9,1,0,ali_40
+v3_tts_real,ali,93,the gradient of a scalar field points in the direction of greatest increase,the gradient of a scalar field points in the direction of greatest increase,0,13,0,0,ali_40
+v3_tts_real,ali,94,a matrix is invertible if and only if its determinant is nonzero,a matrix is invertible if and only if its determinant is non zero,2,12,2,0,ali_40
+v3_tts_real,ali,95,a differential equation relates a function to its derivatives,a differential equation relates a function to its derivatives,0,9,0,0,ali_40
+v3_tts_real,ali,96,the determinant of an orthogonal matrix is either positive one or negative one,the determinant of an orthogonal matrix is either positive one or negative one,0,13,2,0,ali_40
+v3_tts_real,waqar,113,isomers share the same molecular formula but differ in structural arrangement,isomers share the same molecular formula but differ in structural arrangement,0,11,1,0,waqar_saad_24
+v3_tts_real,waqar,114,hybridization of orbitals explains the tetrahedral geometry of methane,hybridization of orbitals explains the tetrahedral geometry of methane,0,9,3,0,waqar_saad_24
+v3_tts_real,waqar,115,electronegativity increases across a period and decreases down a group,electronegativity increases across a period and decreases down a group,0,10,1,0,waqar_saad_24
+v3_tts_real,waqar,17,centripetal acceleration points toward the center of a circular path,centripetal acceleration points towards the center of a circular path,1,10,1,0,waqar_saad_24
+v3_tts_real,waqar,18,angular momentum is conserved when no external torque acts on the system,angular momentum is conserved when no external torque acts on the system,0,12,1,0,waqar_saad_24
+v3_tts_real,waqar,19,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,nuclear fission releases energy by splitting a heavy nucleus into lighter fragments,0,12,2,0,waqar_saad_24
+v3_tts_real,waqar,41,the endoplasmic reticulum folds proteins and synthesizes lipids,the endoplasmic reticulum folds proteins and synthesizes lipids,0,8,2,0,waqar_saad_24
+v3_tts_real,waqar,42,peptide bonds link amino acids together to form proteins,peptide bonds link amino acids together to form proteins,0,9,1,0,waqar_saad_24
+v3_tts_real,waqar,43,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,dna polymerase synthesizes a new strand by adding nucleotides to the three prime end,0,14,2,0,waqar_saad_24
+v3_tts_real,waqar,65,the quicksort average case time complexity evaluates to big o of n log n,the quicksord average case time complexity evaluates to big o of n log n,1,14,1,1,waqar_saad_24
+v3_tts_real,waqar,66,tokenization splits raw text into smaller units for language processing,tokenization splits raw text into smaller units for language processing,0,10,1,0,waqar_saad_24
+v3_tts_real,waqar,67,dijkstra algorithm finds the shortest path in a graph with non negative weights,digester algorithm finds the shortest path in a graph with non egressive weights,2,13,1,1,waqar_saad_24
+v3_tts_real,waqar,89,a function is continuous if small changes in input cause small changes in output,a function is continuous if small changes in input cause small changes in output,0,14,0,0,waqar_saad_24
+v3_tts_real,waqar,90,the central limit theorem states that sample means approach a normal distribution,the central limit theorem states that sample means approach a normal distribution,0,12,0,0,waqar_saad_24
+v3_tts_real,waqar,91,the laplace transform converts a differential equation into an algebraic equation,d alla plast transform converts a differential equation into an algebraic equation,3,11,2,1,waqar_saad_24
+v3_tts_real,saad,118,catalysts lower the activation energy without being consumed in the reaction,catalysts lower the activation energy without being consumed in the reaction,0,11,1,0,waqar_saad_24
+v3_tts_real,saad,119,chromatography separates the components of a mixture based on their affinity,chromatography separates the components of a mixture based on their affinity,0,11,1,0,waqar_saad_24
+v3_tts_real,saad,120,enthalpy change measures the heat absorbed or released at constant pressure,antherapy change measures the heat absorbed or released at constant pressure,1,11,1,1,waqar_saad_24
+v3_tts_real,saad,22,the doppler shift changes the observed frequency of a moving wave source,the doppler shift changes the observed frequency of a moving wave source,0,12,1,0,waqar_saad_24
+v3_tts_real,saad,23,an inductor opposes changes in current through electromagnetic induction,an inductor opposes changes in current through electromagnetic induction,0,9,2,0,waqar_saad_24
+v3_tts_real,saad,24,gauss law relates electric flux through a closed surface to the enclosed charge,gossellor relates electric flux through a closed surface to the enclosed charge,2,13,2,1,waqar_saad_24
+v3_tts_real,saad,46,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,photosynthesis converts carbon dioxide and water into glucose using chlorophyll,0,10,2,0,waqar_saad_24
+v3_tts_real,saad,47,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,the sodium potassium pump maintains the electrochemical gradient across the cell membrane,0,12,1,0,waqar_saad_24
+v3_tts_real,saad,48,mutations in the genome can be silent missense or nonsense,mutations in the genome can be seismic miscence or nonsense,2,10,3,1,waqar_saad_24
