@@ -1,0 +1,89 @@
+{
+  "datasets": {
+    "intent_slot_corpus": {
+      "rows": 1800,
+      "columns": [
+        "tokens",
+        "intent",
+        "bio_tags",
+        "target",
+        "replacement",
+        "text",
+        "word_count",
+        "char_length"
+      ]
+    },
+    "academic_vocab_prompts": {
+      "rows": 120,
+      "columns": [
+        "id",
+        "domain",
+        "split",
+        "text",
+        "word_count",
+        "char_length"
+      ]
+    },
+    "train_manifest": {
+      "rows": 240,
+      "columns": [
+        "path",
+        "text",
+        "domain",
+        "voice"
+      ]
+    },
+    "test_results": {
+      "rows": 80,
+      "columns": [
+        "clip_id",
+        "model",
+        "ref",
+        "hyp",
+        "errors",
+        "n_ref",
+        "kw_total",
+        "kw_miss"
+      ]
+    },
+    "word_confidences_test": {
+      "rows": 885,
+      "columns": [
+        "clip_id",
+        "model",
+        "word",
+        "conf_geo",
+        "conf_min",
+        "correct"
+      ]
+    }
+  },
+  "missing_values": {
+    "intent_slot_corpus_null_tokens": 0,
+    "intent_slot_corpus_null_intent": 0,
+    "prompts_null_values": 0,
+    "train_manifest_null_values": 0,
+    "test_results_null_values": 0,
+    "word_confidences_null_values": 0
+  },
+  "class_balance": {
+    "DICTATION": 0.5,
+    "EDIT_ACTION": 0.3333333333333333,
+    "NAVIGATION": 0.16666666666666666
+  },
+  "sequence_lengths": {
+    "mean": 7.098333333333334,
+    "std": 3.338391150728751,
+    "median": 7.0,
+    "iqr": 6.0,
+    "min": 2,
+    "max": 14
+  },
+  "academic_domains": {
+    "physics": 24,
+    "biology": 24,
+    "cs": 24,
+    "math": 24,
+    "chemistry": 24
+  }
+}
