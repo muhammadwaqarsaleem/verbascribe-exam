@@ -16,7 +16,10 @@ ID2TAG = {v: k for k, v in TAG2ID.items()}
 class JointIntentSlotModel(nn.Module):
     def __init__(self, model_name="distilbert-base-uncased", num_intents=3, num_tags=5):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(model_name)
+        try:
+            self.encoder = AutoModel.from_pretrained(model_name, local_files_only=True)
+        except Exception:
+            self.encoder = AutoModel.from_pretrained(model_name)
         hidden_size = self.encoder.config.hidden_size
         self.dropout = nn.Dropout(0.2)
         self.intent_classifier = nn.Linear(hidden_size, num_intents)
@@ -31,7 +34,10 @@ class JointIntentSlotModel(nn.Module):
 class IntentParser:
     def __init__(self, model_dir="models/intent_slot_model"):
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+        except Exception:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
         self.model = JointIntentSlotModel()
         self.model.load_state_dict(torch.load(f"{model_dir}/pytorch_model.bin", map_location=self.device), strict=False)
         self.model.to(self.device)

@@ -4,7 +4,13 @@ Automated End-to-End Integration Tests for VerbaScribe-Exam.
 Validates: MockASR -> IntentParser -> StateMachine execution loop.
 """
 import os
+import sys
 import unittest
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 from src.schemas import IntentSlotResult, ActionType
 from src.mock_asr import MockASR
 from src.intent_parser import IntentParser

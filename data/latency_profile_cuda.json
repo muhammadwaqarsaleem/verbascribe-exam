@@ -1,0 +1,63 @@
+{
+  "device": "CUDA",
+  "iterations": 100,
+  "pillar_2_intent_parser": {
+    "mean_ms": 4.72,
+    "std_ms": 1.452,
+    "median_ms": 4.447,
+    "p95_ms": 6.165,
+    "p99_ms": 6.638,
+    "min_ms": 4.101,
+    "max_ms": 18.306,
+    "target_50ms_met": true
+  },
+  "pillar_3_state_machine": {
+    "overall": {
+      "mean_ms": 1.637,
+      "std_ms": 0.967,
+      "median_ms": 1.616,
+      "p95_ms": 3.145,
+      "p99_ms": 3.628,
+      "min_ms": 0.033,
+      "max_ms": 4.579
+    },
+    "by_scenario": {
+      "dictation": {
+        "mean_ms": 1.537,
+        "std_ms": 0.941,
+        "median_ms": 1.525,
+        "p95_ms": 2.929,
+        "p99_ms": 3.416,
+        "min_ms": 0.033,
+        "max_ms": 3.514
+      },
+      "lexical_collision": {
+        "mean_ms": 1.639,
+        "std_ms": 0.986,
+        "median_ms": 1.566,
+        "p95_ms": 3.303,
+        "p99_ms": 3.628,
+        "min_ms": 0.105,
+        "max_ms": 3.679
+      },
+      "editing_actions": {
+        "mean_ms": 1.735,
+        "std_ms": 0.965,
+        "median_ms": 1.715,
+        "p95_ms": 3.115,
+        "p99_ms": 3.85,
+        "min_ms": 0.177,
+        "max_ms": 4.579
+      }
+    }
+  },
+  "end_to_end_slu_and_state": {
+    "mean_ms": 5.063,
+    "std_ms": 0.516,
+    "median_ms": 4.998,
+    "p95_ms": 6.224,
+    "p99_ms": 7.066,
+    "min_ms": 4.377,
+    "max_ms": 7.347
+  }
+}

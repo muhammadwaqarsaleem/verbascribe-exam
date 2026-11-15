@@ -1,0 +1,82 @@
+{
+  "project": "VerbaScribe-Exam",
+  "description": "Unified system benchmark metrics across Pillars I, II, and III under real Pakistani-accented evaluation and multi-device profiling.",
+  "sla_budget_ms": 500.0,
+  "pillar_1_asr": {
+    "model": "distil-whisper/distil-small.en",
+    "adaptation": "LoRA Adapter v2 (rank 16, alpha 32, targets: q_proj, v_proj)",
+    "test_set": "Pakistani-accented academic exam corpus (n=40 utterances, 441 words)",
+    "metrics": {
+      "base_model": {
+        "wer": 0.1114,
+        "keyword_error_rate": 0.275,
+        "confidence_auroc": 0.869
+      },
+      "lora_adapter": {
+        "wer": 0.0977,
+        "wer_relative_reduction": 0.123,
+        "keyword_error_rate": 0.255,
+        "confidence_auroc_geometric_mean": 0.8845,
+        "confidence_auroc_min_pooling": 0.893
+      },
+      "inference_latency_t4": {
+        "median_ms": 204.0,
+        "mean_ms": 224.0,
+        "real_time_factor_rtf": 0.035
+      }
+    }
+  },
+  "pillar_2_slu": {
+    "architecture": "DistilBERT joint intent classification & slot tagging",
+    "model_dir": "models/intent_slot_model",
+    "intent_accuracy": 1.0,
+    "lexical_collision_false_positives": 0,
+    "collision_immunity_rate": 1.0,
+    "syntactic_slot_recovery_enabled": true,
+    "latency": {
+      "target_ms": 50.0,
+      "cpu_p95_ms": 42.935,
+      "cpu_mean_ms": 26.238,
+      "cpu_median_ms": 22.251,
+      "cuda_p95_ms": 6.165,
+      "cuda_mean_ms": 4.72,
+      "cuda_median_ms": 4.447
+    }
+  },
+  "pillar_3_calibration_and_state_machine": {
+    "optimal_tau": 0.93,
+    "youden_index_J": 0.6724,
+    "word_level_auroc": 0.8845,
+    "error_catching_sensitivity": 0.8684,
+    "errors_caught_ratio": "33/38",
+    "specificity": 0.804,
+    "flagged_words_fraction": 0.254,
+    "auditory_overhead_listening_time": 0.1088,
+    "state_machine_latency": {
+      "cpu_mean_ms": 1.867,
+      "cpu_median_ms": 1.341,
+      "cuda_mean_ms": 1.637,
+      "cuda_median_ms": 1.616
+    },
+    "undo_redo_support": true,
+    "destructive_clear_confirmation": true
+  },
+  "end_to_end_system": {
+    "gpu_t4": {
+      "asr_latency_median_ms": 204.0,
+      "slu_latency_median_ms": 4.447,
+      "state_machine_latency_median_ms": 1.616,
+      "total_turnaround_median_ms": 210.06,
+      "total_turnaround_mean_ms": 230.36,
+      "total_turnaround_p95_ms": 234.33,
+      "sla_500ms_met": true,
+      "sla_margin_ms": 265.67
+    },
+    "local_cpu": {
+      "slu_latency_median_ms": 22.251,
+      "state_machine_latency_median_ms": 1.341,
+      "slu_plus_state_p95_ms": 38.676,
+      "target_50ms_met": true
+    }
+  }
+}
