@@ -517,6 +517,31 @@ MODE_GUIDES = {
 }
 
 
+# Walk-through shown in the "Examples" accordion. It is meant to be played top to bottom on one
+# answer that starts empty: row 5 relies on rows 1-4, row 7 is a safe no-op only because
+# "the operation" is not in the answer yet (row 8 adds it), and row 9 undoes row 8.
+# Columns: (what to type or say, words to put in the "unsure" box, what to do afterwards).
+EXAMPLES: List[Tuple[str, str, str]] = [
+    ("Kinetic energy equals half mass times velocity squared.", "equals", ""),
+    ("Momentum is conserved in a closed system.", "", ""),
+    ("delete the last word", "", ""),
+    ("replace momentum with force", "", ""),
+    ("delete the last sentence", "", ""),
+    ("read everything back", "", ""),
+    ("delete the operation", "", ""),
+    ("The delete operation in red-black trees runs in logarithmic time.", "", ""),
+    ("", "", "Click ↩ Undo"),
+    ("clear everything", "", "Click No"),
+    ("clear everything", "", "Click Yes"),
+]
+EXAMPLE_HEADERS = ["#", "Type (or say)", "Unsure words", "Then"]
+
+
+def example_rows() -> List[List[str]]:
+    return [[str(n), text or "-", unsure or "-", then or "-"]
+            for n, (text, unsure, then) in enumerate(EXAMPLES, start=1)]
+
+
 def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], tts_default: bool):
     import gradio as gr
 
@@ -645,6 +670,19 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
             note = "⚠️ Confirm starting new answer: Click Yes or No."
         return pack(sess, tr, note=note, clear_inputs=False)
 
+    def load_example(evt: gr.SelectData):
+        """Clicking a row of the Examples table loads it into the input boxes."""
+        try:
+            text, unsure, then = EXAMPLES[int(evt.row_value[0]) - 1]  # "#" column, so sorting is safe
+        except (TypeError, ValueError, IndexError):
+            return gr.update(), gr.update(), gr.update()
+        if not text:  # a button-only step such as Undo: nothing to type
+            gr.Info(f"Step {evt.row_value[0]}: {then[:1].lower() + then[1:]}.")
+            return gr.update(), gr.update(), gr.update()
+        if then:
+            gr.Info(f"Step {evt.row_value[0]}: press Process utterance, then {then[:1].lower() + then[1:]}.")
+        return gr.update(value=SRC_TYPED), text, unsure
+
     def toggle_source(source):
         typed = source == SRC_TYPED
         guide = MODE_GUIDES.get(source, "")
@@ -703,18 +741,6 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
                     tau = gr.Slider(0.50, 1.00, value=TAU_DEFAULT, step=0.01,
                                     label="Confidence threshold τ",
                                     info="Words below τ are flagged and read slowly.")
-                gr.Examples(
-                    examples=[
-                        ["Kinetic energy equals half mass times velocity squared.", "equals"],
-                        ["replace velocity with acceleration", ""],
-                        ["delete the last sentence", ""],
-                        ["read back the active paragraph", ""],
-                        ["the delete operation in red-black trees preserves balance through rotations", ""],
-                        ["clear the buffer", ""],
-                    ],
-                    inputs=[typed, uncertain],
-                    label="Try these (the 'clear' example asks for confirmation, then press Yes or No)",
-                )
 
             with gr.Column(scale=6):
                 status = gr.Markdown()
@@ -726,6 +752,16 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
                                     interactive=False, wrap=True, label="Speech plan")
                 metrics = gr.Markdown()
 
+        with gr.Accordion("Examples", open=False):
+            gr.Markdown(
+                "Play these **top to bottom on one answer**, starting from an empty buffer (rows build on "
+                "each other). Click a row to load it into the text box, then press **Process utterance**."
+            )
+            examples_table = gr.Dataframe(
+                headers=EXAMPLE_HEADERS, value=example_rows(), datatype="str", interactive=False,
+                wrap=True, column_widths=["6%", "52%", "16%", "26%"], show_label=False,
+            )
+
         with gr.Accordion("Pipeline trace (ASR → SLU → state machine)", open=False):
             trace = gr.JSON(label="Last turn")
         with gr.Accordion("Turn history", open=False):
@@ -735,6 +771,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         turn_in = [session, source, typed, uncertain, mic, tau, speak]
 
         source.change(toggle_source, source, [typed, uncertain, mic, mode_guide])
+        examples_table.select(load_example, None, [source, typed, uncertain])
         send.click(turn, turn_in, outs)
         typed.submit(turn, turn_in, outs)
         yes.click(quick("yes"), [session, tau, speak], outs)

@@ -31,6 +31,7 @@ from app import (
     SRC_MIC,
     DEFAULT_MODEL_DIR,
     TAU_DEFAULT,
+    EXAMPLES,
 )
 
 
@@ -239,6 +240,65 @@ class TestGradioUISmoke(unittest.TestCase):
         # Undo should restore the erased answer!
         self.pipe.run_undo(self.session.sm)
         self.assertEqual(self.session.sm.render(), "Important physics derivation.")
+
+
+    def test_11_examples_table_walkthrough(self):
+        """(k) Replays the UI's Examples table top to bottom and checks what each row does."""
+        sm = self.session.sm
+        first = "Kinetic energy equals half mass times velocity squared."
+        second = "Momentum is conserved in a closed system."
+        self.assertEqual(len(EXAMPLES), 11)
+
+        def run(row):
+            text, unsure, then = EXAMPLES[row - 1]
+            if not text:  # button-only row
+                self.assertEqual(then, "Click \u21a9 Undo")
+                return self.pipe.run_undo(sm)
+            tr, _ = self._call_turn(SRC_TYPED, typed=text, uncertain=unsure)
+            return tr
+
+        tr = run(1)
+        self.assertEqual(tr.intent.intent, "DICTATION")
+        self.assertIn("equals", sm.low_confidence_words())
+        self.assertTrue(any(s.rate == 140 for s in tr.plan))
+        self.assertEqual(run(2).intent.intent, "DICTATION")
+        self.assertEqual(sm.render(), f"{first} {second}")
+
+        self.assertEqual(run(3).intent.action_type, "DELETE_LAST_WORD")
+        self.assertTrue(sm.render().endswith("in a closed."))
+        self.assertEqual(run(4).intent.action_type, "SUBSTITUTE_SPAN")
+        self.assertIn("Force is conserved", sm.render())
+        self.assertEqual(run(5).intent.action_type, "DELETE_LAST_SENTENCE")
+        self.assertEqual(sm.render(), first)
+
+        before = sm.render()
+        self.assertEqual(run(6).intent.intent, "NAVIGATION")
+        self.assertEqual(sm.render(), before)
+
+        # Command that matches nothing yet: must be a harmless no-op ...
+        tr7 = run(7)
+        self.assertEqual(tr7.intent.intent, "EDIT_ACTION")
+        self.assertEqual(sm.render(), before)
+        # ... while the same words inside a sentence are plain dictation.
+        tr8 = run(8)
+        self.assertEqual(tr8.intent.intent, "DICTATION")
+        self.assertIn("The delete operation in red-black trees", sm.render())
+
+        run(9)  # Undo button removes row 8
+        self.assertEqual(sm.render(), before)
+
+        # Row 10: clear, then No keeps the answer
+        self.assertEqual(EXAMPLES[9][2], "Click No")
+        self.assertTrue(run(10).response.spoken_feedback.startswith("Clear your whole answer?"))
+        self.assertTrue(sm.is_pending)
+        self.assertIn("unchanged", self._call_turn(SRC_TYPED, typed="no")[0].response.spoken_feedback)
+        self.assertEqual(sm.render(), before)
+
+        # Row 11: clear, then Yes empties it
+        self.assertEqual(EXAMPLES[10][2], "Click Yes")
+        run(11)
+        self._call_turn(SRC_TYPED, typed="yes")
+        self.assertEqual(sm.render(), "")
 
 
 if __name__ == "__main__":
