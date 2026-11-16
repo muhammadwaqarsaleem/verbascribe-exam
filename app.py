@@ -16,7 +16,6 @@ Run from the repository root:
 
 Speech sources (pick one in the UI)
 -----------------------------------
-* Mock ASR           : MockASR's fixed sample. Proves the wiring end to end.
 * Typed text         : you type what the student "says". Words listed as uncertain get a low
                        confidence, so you can demo the 140 WPM slowdown without a microphone.
 * Microphone         : live audio through ASREngine (Distil-Whisper, optional LoRA adapter).
@@ -46,7 +45,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.auditory_loop import AuditoryLoop, Segment  # noqa: E402
-from src.mock_asr import MockASR  # noqa: E402
 from src.schemas import (  # noqa: E402
     ASRTranscriptionResult,
     IntentSlotResult,
@@ -60,7 +58,6 @@ TAU_DEFAULT = 0.93  # confidence threshold from the Pillar III execution contrac
 NORMAL_WPM, SLOW_WPM = 200, 140
 SLU_BUDGET_MS = 50.0  # latency target for IntentParser.parse() (final report, Section 4)
 
-SRC_MOCK = "Mock ASR (fixed sample)"
 SRC_TYPED = "Typed text (simulated speech)"
 SRC_MIC = "Microphone (Distil-Whisper)"
 
@@ -280,7 +277,6 @@ class Pipeline:
     def __init__(self, parser, adapter_path: Optional[str] = None, backend=None):
         self.parser = parser
         self.adapter_path = adapter_path
-        self.mock = MockASR()
         self.loop = AuditoryLoop(backend=backend, normal_wpm=NORMAL_WPM, slow_wpm=SLOW_WPM)
         self._engine = None
         self._engine_lock = threading.Lock()
@@ -307,8 +303,6 @@ class Pipeline:
             return self._engine
 
     def transcribe(self, source: str, typed: str = "", uncertain: str = "", audio=None) -> ASRTranscriptionResult:
-        if source == SRC_MOCK:
-            return self.mock.transcribe()
         if source == SRC_MIC:
             if audio is None:
                 raise ValueError("Record something with the microphone first.")
@@ -516,11 +510,6 @@ MODE_GUIDES = {
         "💡 **Typed Text Mode**: Type what the student dictates or commands. "
         "Optionally type comma-separated words in *uncertain words* to simulate ASR confidences < τ=0.93."
     ),
-    SRC_MOCK: (
-        "💡 **Mock ASR Mode**: Fixed scientific sample from `MockASR` "
-        "(`'kinetic energy equals half mass'`) with `'equals'` below τ=0.93. "
-        "Click **Process utterance** to run the complete pipeline and verify the 140 WPM auditory slowdown."
-    ),
     SRC_MIC: (
         "💡 **Microphone Mode**: Live acoustic pipeline. Click the microphone icon below to record your voice, "
         "then click **Process utterance**. Distil-Whisper + Ali's LoRA adapter transcribe speech and extract posteriors."
@@ -683,7 +672,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
 
         with gr.Row():
             with gr.Column(scale=5):
-                source = gr.Radio([SRC_TYPED, SRC_MOCK, SRC_MIC], value=SRC_TYPED, label="Speech source")
+                source = gr.Radio([SRC_TYPED, SRC_MIC], value=SRC_TYPED, label="Speech source")
                 mode_guide = gr.Markdown(value=MODE_GUIDES[SRC_TYPED])
                 typed = gr.Textbox(
                     label="What the student says", lines=2,

@@ -6,7 +6,6 @@ Verifies:
 a) Typed text mode (with uncertain words e.g. Pauli, fermions)
 b) Lexical collision dictation (e.g. "In SQL the delete statement removes rows from a table")
 c) Verbal edit commands ("replace rows with records", "delete last word")
-d) Mock ASR mode
 e) Destructive "clear buffer" followed by the "Yes" confirmation handler
 f) Microphone mode with simulated audio arrays (16kHz mono and 44.1kHz stereo)
 g) Turnaround time < 200 ms for all interactive handlers without hanging
@@ -29,7 +28,6 @@ from app import (
     load_parser,
     prepare_audio,
     SRC_TYPED,
-    SRC_MOCK,
     SRC_MIC,
     DEFAULT_MODEL_DIR,
     TAU_DEFAULT,
@@ -103,16 +101,6 @@ class TestGradioUISmoke(unittest.TestCase):
         self.assertLess(dt_del, 200.0)
         self.assertEqual(tr_del.intent.intent, "EDIT_ACTION")
         self.assertTrue(self.session.sm.render().endswith("from a"))
-
-    def test_04_mock_asr_mode(self):
-        """(d) Verifies Mock ASR sample end-to-end under 200ms."""
-        tr, elapsed_ms = self._call_turn(SRC_MOCK, speak=False)
-
-        print(f"[Test 4: Mock ASR] Turnaround: {elapsed_ms:.2f} ms")
-        self.assertLess(elapsed_ms, 200.0)
-        self.assertEqual(tr.intent.intent, "DICTATION")
-        self.assertIn("equals", tr.response.flagged_low_confidence_tokens)
-        self.assertEqual(tr.response.tts_rate, 140)
 
     def test_05_clear_buffer_and_yes_confirmation(self):
         """(e) Verifies destructive clear asks for confirmation, then 'Yes' clears it."""

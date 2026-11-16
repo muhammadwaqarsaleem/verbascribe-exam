@@ -325,7 +325,6 @@ Once running, navigate to `http://127.0.0.1:7860` in your web browser.
 
 - **Microphone Mode:** Record live voice; Distil-Whisper + LoRA transcribes speech and computes posterior confidences.
 - **Typed Mode:** Enter text with optional comma-separated simulated low-confidence words.
-- **Mock ASR Mode:** Instant fixed scientific sample demonstrating the 140 WPM slowdown on low-confidence tokens.
 - **Error-Proof Controls:** Interactive `Undo` / `Redo` buttons; `Yes` / `No` confirmation guards on destructive actions (`New answer`, `clear buffer`).
 - **Visual Confidence Highlighting:** Tokens with posterior confidence below $\tau = 0.93$ are highlighted in amber.
 
