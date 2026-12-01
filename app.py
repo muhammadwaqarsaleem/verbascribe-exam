@@ -683,6 +683,11 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
             gr.Info(f"Step {evt.row_value[0]}: press Process utterance, then {then[:1].lower() + then[1:]}.")
         return gr.update(value=SRC_TYPED), text, unsure
 
+    # Gradio only passes `evt` if it can resolve the annotation to gr.SelectData. With
+    # `from __future__ import annotations` it is a string, and `gr` is local to this function,
+    # so set the real class explicitly.
+    load_example.__annotations__["evt"] = gr.SelectData
+
     def toggle_source(source):
         typed = source == SRC_TYPED
         guide = MODE_GUIDES.get(source, "")
