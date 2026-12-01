@@ -53,7 +53,7 @@ class TestGradioUISmoke(unittest.TestCase):
         asr = self.pipe.transcribe(source, typed, uncertain, audio)
         tr = self.pipe.run_turn(self.session.sm, asr, source)
         if speak and tr.plan:
-            self.pipe.speak_async(tr.response)
+            self.pipe.speak_async(tr.plan)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         return tr, elapsed_ms
 
@@ -174,6 +174,36 @@ class TestGradioUISmoke(unittest.TestCase):
         self.assertIn("two brothers", buffer)
         self.assertIn("starting a business", buffer)
         self.assertFalse(self.session.sm.is_empty)
+
+    def test_08b_multi_sentence_speaks_every_reply(self):
+        """Verifies every dictated sentence and executed command in one utterance is spoken."""
+
+        class Recorder:
+            def __init__(self):
+                self.spoken = []
+
+            def speak(self, segments):
+                self.spoken.extend(segments)
+
+        recorder = Recorder()
+        pipe = Pipeline(load_parser("rules", DEFAULT_MODEL_DIR)[0], backend=recorder)
+        asr = pipe.transcribe(
+            SRC_TYPED,
+            "Momentum is conserved. Energy is conserved. delete the last word. read everything back.",
+            "momentum",
+        )
+        tr = pipe.run_turn(self.session.sm, asr, SRC_TYPED)
+        pipe.loop.speak_segments(tr.plan)
+
+        expected = (
+            "Momentum is conserved. Energy is conserved. "
+            "Deleted conserved. Active sentence: Energy is. "
+            "Momentum is conserved. Energy is."
+        )
+        self.assertEqual(" ".join(s.text for s in recorder.spoken), expected)
+        self.assertEqual(tr.response.spoken_feedback, expected)
+        self.assertEqual(tr.response.tts_rate, 140)
+        self.assertEqual([s.text for s in recorder.spoken if s.rate == 140], ["Momentum", "Momentum"])
 
     def test_09_undo_and_redo_cycle(self):
         """(i) Verifies Undo and Redo operations and their can_undo / can_redo status."""

@@ -343,7 +343,7 @@ class Pipeline:
 
         # Multi-sentence continuous speech: process each sentence sequentially
         last_intent = None
-        last_response = None
+        responses: List[SystemResponse] = []
         all_plans = []
         w_offset = 0
         total_slu_ms = 0.0
@@ -372,11 +372,25 @@ class Pipeline:
             total_state_ms += (ts3 - ts2) * 1000
 
             last_intent = s_intent
-            last_response = s_resp
+            # End each reply with a full stop so consecutive replies don't run together.
+            said = s_resp.spoken_feedback.strip()
+            if said and not said.endswith((".", "?", "!")):
+                s_resp = s_resp.model_copy(update={"spoken_feedback": f"{said}."})
+            responses.append(s_resp)
+            # Planned per reply, so a word flagged in one sentence doesn't slow down another.
             all_plans.extend(self.loop.plan(s_resp))
 
+        # The turn's response reports every reply; the buffer is the final one.
+        flagged = [t for r in responses for t in r.flagged_low_confidence_tokens]
+        response = SystemResponse(
+            buffer_state=sm.render(),
+            spoken_feedback=" ".join(r.spoken_feedback for r in responses),
+            tts_rate=SLOW_WPM if flagged else NORMAL_WPM,
+            flagged_low_confidence_tokens=flagged,
+        )
+
         return TurnResult(
-            source=source, transcript=text, response=last_response, plan=all_plans,
+            source=source, transcript=text, response=response, plan=all_plans,
             asr=asr, intent=last_intent, asr_ms=asr.latency_ms,
             slu_ms=total_slu_ms, state_ms=total_state_ms,
         )
@@ -392,11 +406,11 @@ class Pipeline:
                           plan=self.loop.plan(response))
 
     # ---- TTS ----------------------------------------------------------------- #
-    def speak_async(self, response: SystemResponse) -> None:
-        """Dispatches TTS playback to a non-blocking daemon thread.
+    def speak_async(self, plan: List[Segment]) -> None:
+        """Dispatches playback of a turn's whole speech plan to a non-blocking daemon thread.
         Windows COM is properly initialized/uninitialized per thread.
         Never blocks or deadlocks the caller or Gradio request worker thread."""
-        if not response.spoken_feedback.strip():
+        if not plan:
             return
 
         def _worker():
@@ -408,7 +422,7 @@ class Pipeline:
                     except Exception:
                         pass
                 try:
-                    self.loop.speak(response)
+                    self.loop.speak_segments(plan)
                 except Exception as exc:
                     print(f"[app][TTS] Background playback note: {type(exc).__name__}: {exc}")
                 finally:
@@ -600,7 +614,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         sess.log.append(log_row(len(sess.log) + 1, tr))
 
         if speak and tr.plan:
-            pipe.speak_async(tr.response)
+            pipe.speak_async(tr.plan)
             note = "🔊 Speaking in background (200/140 WPM)..."
         else:
             note = "✅ Utterance processed."
@@ -618,7 +632,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         tr = pipe.run_undo(sess.sm)
         sess.log.append(log_row(len(sess.log) + 1, tr))
         if speak and tr.plan:
-            pipe.speak_async(tr.response)
+            pipe.speak_async(tr.plan)
             note = "🔊 Speaking in background (200/140 WPM)..."
         else:
             note = "↩ Action undone."
@@ -630,7 +644,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         tr = pipe.run_redo(sess.sm)
         sess.log.append(log_row(len(sess.log) + 1, tr))
         if speak and tr.plan:
-            pipe.speak_async(tr.response)
+            pipe.speak_async(tr.plan)
             note = "🔊 Speaking in background (200/140 WPM)..."
         else:
             note = "↪ Action redone."
@@ -664,7 +678,7 @@ def build_ui(pipe: Pipeline, parser_label: str, parser_warning: Optional[str], t
         )
         sess.log.append(log_row(len(sess.log) + 1, tr))
         if speak and plan:
-            pipe.speak_async(response)
+            pipe.speak_async(plan)
             note = "🔊 Confirm starting new answer: Click Yes or No."
         else:
             note = "⚠️ Confirm starting new answer: Click Yes or No."

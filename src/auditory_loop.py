@@ -168,9 +168,13 @@ class AuditoryLoop:
     def speak(self, response: SystemResponse) -> List[Segment]:
         """Speak the response and return the segments used (handy for logging)."""
         segments = self.plan(response)
+        self.speak_segments(segments)
+        return segments
+
+    def speak_segments(self, segments: Sequence[Segment]) -> None:
+        """Speak an already planned list of segments, in order."""
         if segments:
             self._get_backend().speak(segments)
-        return segments
 
     def _get_backend(self) -> TTSBackend:
         if self._backend is None:
